@@ -1,0 +1,9 @@
+{
+  "_readme": "Site-wide settings. TODO: replace placeholder contacts with approved ones. Set riverLogoApproved to true only after RIVER approves assets/img/river-logo.svg.",
+  "riverLogoApproved": false,
+  "contacts": {
+    "email": "hello@example.com",
+    "phone": "+7 (000) 000-00-00",
+    "address": { "ru": "[Адрес уточняется]", "en": "[Address to be confirmed]" }
+  }
+}

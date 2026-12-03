@@ -1,0 +1,49 @@
+{
+  "_readme": "Hero counters and FDA-graph metrics. 'label' can be a plain string or plural forms (Intl.PluralRules: one/few/many for ru, one/other for en), so the wording stays correct when you change 'value'. type 'date' takes an ISO date.",
+  "hero": [
+    {
+      "id": "fda",
+      "value": 1614,
+      "label": {
+        "ru": { "one": "ИИ-медизделие в реестре FDA", "few": "ИИ-медизделия в реестре FDA", "many": "ИИ-медизделий в реестре FDA" },
+        "en": { "one": "AI medical device on the FDA list", "other": "AI medical devices on the FDA list" }
+      },
+      "asOf": { "ru": "сентябрь 2026", "en": "Sep 2026" }
+    },
+    {
+      "id": "ru",
+      "value": 61,
+      "label": {
+        "ru": { "one": "ИИ-медизделие в России", "few": "ИИ-медизделия в России", "many": "ИИ-медизделий в России" },
+        "en": { "one": "AI medical device in Russia", "other": "AI medical devices in Russia" }
+      },
+      "footnote": {
+        "ru": "Число ИИ-медизделий в России — по данным на [дата уточняется].",
+        "en": "Number of AI medical devices in Russia — as of [date to be confirmed]."
+      },
+      "_todo": "TODO: confirm the figure and replace the date placeholder in 'footnote'."
+    },
+    {
+      "id": "biosignal",
+      "value": 4,
+      "label": {
+        "ru": { "one": "зарегистрированное изделие для ЭКГ и ЭЭГ", "few": "зарегистрированных изделия для ЭКГ и ЭЭГ", "many": "зарегистрированных изделий для ЭКГ и ЭЭГ" },
+        "en": { "one": "registered device for ECG and EEG", "other": "registered devices for ECG and EEG" }
+      }
+    },
+    {
+      "id": "deadline",
+      "type": "date",
+      "value": "2027-12-31",
+      "label": {
+        "ru": "последний день подачи по национальным правилам РФ",
+        "en": "last filing day under Russia’s national rules"
+      }
+    }
+  ],
+  "fdaGraph": [
+    { "value": 1302, "label": { "ru": "одобрения 510(k)", "en": "510(k) clearances" } },
+    { "value": 1571, "label": { "ru": "предикатная связь", "en": "predicate links" } },
+    { "value": 383, "label": { "ru": "линии преемственности", "en": "lineages" } }
+  ]
+}

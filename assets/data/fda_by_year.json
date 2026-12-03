@@ -1,0 +1,23 @@
+{
+  "_readme": "AI-enabled 510(k) clearances by decision year. Set 'partialYear' to the year that is not complete yet (or null).",
+  "source": {
+    "ru": "Источник: FDA, AI-Enabled Medical Devices (510(k)); обработка — AI-is-out-there/FDA-AI-products-as-graph.",
+    "en": "Source: FDA, AI-Enabled Medical Devices (510(k)); processed by AI-is-out-there/FDA-AI-products-as-graph."
+  },
+  "asOf": "2025-09-29",
+  "partialYear": 2025,
+  "data": [
+    { "year": 2014, "count": 5 },
+    { "year": 2015, "count": 6 },
+    { "year": 2016, "count": 17 },
+    { "year": 2017, "count": 23 },
+    { "year": 2018, "count": 58 },
+    { "year": 2019, "count": 79 },
+    { "year": 2020, "count": 113 },
+    { "year": 2021, "count": 122 },
+    { "year": 2022, "count": 160 },
+    { "year": 2023, "count": 219 },
+    { "year": 2024, "count": 225 },
+    { "year": 2025, "count": 256 }
+  ]
+}

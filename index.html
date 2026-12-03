@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">RIVER MedTech AI — экосистема для вывода российских ИИ-медизделий на рынок</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Общий регуляторный, клинический и экспортный слой для стартапов медицинского ИИ: портфель ИИ-медизделий, пилоты в регионах, регистрация в РФ и ЕАЭС, экспорт в ОАЭ, Вьетнам и Индию.">
+  <link rel="canonical" href="https://ai-is-out-there.github.io/River-Biomed/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0B1F3A">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RIVER MedTech AI">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://ai-is-out-there.github.io/River-Biomed/">
+  <meta property="og:title" data-i18n-attr="content:meta.title" content="RIVER MedTech AI — экосистема для вывода российских ИИ-медизделий на рынок">
+  <meta property="og:description" data-i18n-attr="content:meta.description" content="Общий регуляторный, клинический и экспортный слой для стартапов медицинского ИИ: портфель ИИ-медизделий, пилоты в регионах, регистрация в РФ и ЕАЭС, экспорт в ОАЭ, Вьетнам и Индию.">
+  <meta property="og:image" content="https://ai-is-out-there.github.io/River-Biomed/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RIVER MedTech AI">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="assets/data/i18n.json" as="fetch" type="application/json" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к содержанию</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" data-i18n-attr="aria-label:a11y.home" aria-label="RIVER MedTech AI — на главную">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="8" fill="#0B1F3A"/>
+          <path d="M4 18c3 0 4-5 7-5s4 5 6 5h2l2-8 2.5 14 2-6H28" fill="none" stroke="#5FD0CE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-word">RIVER <span class="brand-sub">MedTech AI</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:a11y.nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#solution" data-i18n="nav.solution">Экосистема</a></li>
+          <li><a href="#portfolio" data-i18n="nav.portfolio">Портфель</a></li>
+          <li><a href="#market" data-i18n="nav.market">Рынок</a></li>
+          <li><a href="#export" data-i18n="nav.export">Экспорт</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Контакты</a></li>
+          <li class="nav-cta"><a class="btn btn-primary" href="#contact"><span data-i18n="nav.cta">Обсудить проект</span> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:a11y.lang" aria-label="Язык сайта">
+          <button type="button" data-lang="ru" lang="ru" aria-pressed="true">RU</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-primary btn-sm header-cta" href="#contact"><span data-i18n="nav.cta">Обсудить проект</span> <span aria-hidden="true">↗</span></a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:a11y.menuOpen" aria-label="Открыть меню"><span aria-hidden="true">☰</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Медицинская вертикаль экосистемы RIVER</p>
+        <h1 id="hero-title" data-i18n-html="hero.title">Экосистема для вывода российских <em>ИИ-медизделий</em> на рынок</h1>
+        <p class="lead" data-i18n="hero.subtitle">Общий регуляторный, клинический и экспортный слой для стартапов в области медицинского ИИ</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact" data-role="region" data-i18n="hero.btnRegion">Стать пилотным регионом</a>
+          <a class="btn btn-outline" href="#contact" data-role="startup" data-i18n="hero.btnStartup">Привести стартап</a>
+          <a class="btn btn-outline" href="#contact" data-role="investor" data-i18n="hero.btnInvest">Инвестировать</a>
+        </div>
+
+        <h2 class="visually-hidden" id="counters-title" data-i18n="a11y.counters">Ключевые цифры</h2>
+        <ul class="counters" id="counters"></ul>
+        <p class="counters-note" id="counters-note"></p>
+
+        <h2 class="visually-hidden" data-i18n="hero.tilesTitle">Четыре направления работы</h2>
+        <ul class="tiles">
+          <li><a class="tile" href="#layer-1"><span class="tile-num" aria-hidden="true">01</span><strong data-i18n="hero.tile1">AI-портфель</strong><span data-i18n="hero.tile1Text">ЭКГ, ЭЭГ, мониторинг, генетика</span></a></li>
+          <li><a class="tile" href="#layer-2"><span class="tile-num" aria-hidden="true">02</span><strong data-i18n="hero.tile2">Клиническое внедрение</strong><span data-i18n="hero.tile2Text">РМИС, обучение, мониторинг</span></a></li>
+          <li><a class="tile tile-accent" href="#layer-3"><span class="tile-num" aria-hidden="true">03</span><strong data-i18n="hero.tile3">Общий регуляторный слой</strong><span data-i18n="hero.tile3Text">Одна СМК на весь портфель</span></a></li>
+          <li><a class="tile" href="#layer-4"><span class="tile-num" aria-hidden="true">04</span><strong data-i18n="hero.tile4">R&amp;D и аналитика рынка</strong><span data-i18n="hero.tile4Text">Исследования и регуляторный радар</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 01 CHALLENGE -->
+    <section class="section" id="challenge" aria-labelledby="challenge-title">
+      <div class="container">
+        <p class="section-label" data-i18n="challenge.label">01 / Challenge</p>
+        <h2 id="challenge-title" data-i18n="challenge.title">Почему российский медицинский ИИ не масштабируется?</h2>
+        <div class="grid grid-3">
+          <article class="card reveal">
+            <span class="card-num" aria-hidden="true">A</span>
+            <h3 data-i18n="challenge.c1Title">Нет предикатного пути</h3>
+            <p data-i18n="challenge.c1Text">В США новое изделие может сослаться на уже одобренный аналог через процедуру 510(k). В России каждое изделие регистрируется как принципиально новое, и каждый стартап оплачивает полный цикл в одиночку.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card-num" aria-hidden="true">B</span>
+            <h3 data-i18n="challenge.c2Title">Рынок перекошен в радиологию</h3>
+            <p data-i18n="challenge.c2Text">На изображения приходится 45 из 63 позиций в карте российских ИИ-медизделий, а на радиологию — 78% одобрений FDA по 510(k) для ИИ. ЭКГ, ЭЭГ и генетика почти пусты.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card-num" aria-hidden="true">C</span>
+            <h3 data-i18n="challenge.c3Title">Барьер — управление, а не технологии</h3>
+            <p data-i18n="challenge.c3Text">Разрозненные правила, нерепрезентативные данные, риски для безопасности пациентов и отсутствие минимальных общих стандартов (HealthAI, 2025).</p>
+          </article>
+        </div>
+        <!-- TODO: replace with an attributed quote supplied and approved by its author (texts live in i18n.json: challenge.quote, challenge.quoteAuthor). -->
+        <figure class="quote reveal">
+          <blockquote><p data-i18n="challenge.quote">[Место для цитаты партнёра. Публикуется только с указанием автора и с его согласия.]</p></blockquote>
+          <figcaption data-i18n="challenge.quoteAuthor">[Имя, должность, организация]</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 SOLUTION -->
+    <section class="section section-alt" id="solution" aria-labelledby="solution-title">
+      <div class="container">
+        <p class="section-label" data-i18n="solution.label">02 / Solution</p>
+        <h2 id="solution-title" data-i18n="solution.title">Четыре слоя одной экосистемы</h2>
+        <p class="section-intro" data-i18n="solution.intro">Стартап приносит технологию. Регистрация, клиника, данные и экспорт — общий слой, который не нужно строить заново для каждого изделия.</p>
+        <ol class="layers">
+          <li class="layer reveal" id="layer-1">
+            <span class="layer-num" aria-hidden="true">01</span>
+            <h3 data-i18n="solution.l1Title">AI-портфель</h3>
+            <p data-i18n="solution.l1Text">ПО для ЭЭГ и ЭКГ из R&amp;D-кита, затем изделия партнёрских стартапов. Сначала — незанятые ниши: биосигналы, мониторинг в реанимации, генетика.</p>
+          </li>
+          <li class="layer reveal" id="layer-2">
+            <span class="layer-num" aria-hidden="true">02</span>
+            <h3 data-i18n="solution.l2Title">Клиническое внедрение</h3>
+            <p data-i18n="solution.l2Text">Интеграция в региональные медицинские информационные системы и платформы по типу МосМедИИ; обучение врачей, разметка данных и пострегистрационный мониторинг.</p>
+          </li>
+          <li class="layer layer-accent reveal" id="layer-3">
+            <span class="layer-num" aria-hidden="true">03</span>
+            <p class="badge" data-i18n="solution.l3Tag">Рычаг экосистемы</p>
+            <h3 data-i18n="solution.l3Title">Общий регуляторный слой</h3>
+            <p data-i18n="solution.l3Text">Единая СМК (ISO 13485, IEC 62304, ГОСТ Р 59921), клинические базы, доступ к данным, досье для Росздравнадзора и ЕАЭС — один раз для всего портфеля.</p>
+          </li>
+          <li class="layer reveal" id="layer-4">
+            <span class="layer-num" aria-hidden="true">04</span>
+            <h3 data-i18n="solution.l4Title">R&amp;D и аналитика рынка</h3>
+            <p data-i18n="solution.l4Text">Исследования Graph-EVT и биосигналов, публикации, графы изделий FDA и РФ как регуляторный радар.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 BUSINESS MODEL -->
+    <section class="section" id="levels" aria-labelledby="levels-title">
+      <div class="container">
+        <p class="section-label" data-i18n="levels.label">03 / Business model</p>
+        <h2 id="levels-title" data-i18n="levels.title">От лицензии до национального партнёрства</h2>
+        <div class="grid grid-3">
+          <article class="card tier reveal">
+            <p class="tier-num">Tier 1</p>
+            <h3 data-i18n="levels.t1Name">Софт</h3>
+            <dl class="tier-list">
+              <dt data-i18n="levels.for">Для кого</dt><dd data-i18n="levels.t1For">Клиники и регионы, где ИИ уже используется</dd>
+              <dt data-i18n="levels.what">Что входит</dt><dd data-i18n="levels.t1What">Лицензия на зарегистрированное ПО (SaMD)</dd>
+              <dt data-i18n="levels.model">Модель</dt><dd data-i18n="levels.t1Model">За исследование или за рабочее место</dd>
+            </dl>
+            <p class="tier-price" data-i18n="levels.price">Условия по запросу</p>
+          </article>
+          <article class="card tier reveal">
+            <p class="tier-num">Tier 2</p>
+            <h3 data-i18n="levels.t2Name">Интегрированный сервис</h3>
+            <dl class="tier-list">
+              <dt data-i18n="levels.for">Для кого</dt><dd data-i18n="levels.t2For">Регионы без собственной ИИ-команды</dd>
+              <dt data-i18n="levels.what">Что входит</dt><dd data-i18n="levels.t2What">Изделия, интеграция, обучение врачей и мониторинг</dd>
+              <dt data-i18n="levels.model">Модель</dt><dd data-i18n="levels.t2Model">Многолетний контракт или тендер</dd>
+            </dl>
+            <p class="tier-price" data-i18n="levels.price">Условия по запросу</p>
+          </article>
+          <article class="card tier reveal">
+            <p class="tier-num">Tier 3</p>
+            <h3 data-i18n="levels.t3Name">Национальный партнёр</h3>
+            <dl class="tier-list">
+              <dt data-i18n="levels.for">Для кого</dt><dd data-i18n="levels.t3For">Министерства здравоохранения стран СНГ и БРИКС</dd>
+              <dt data-i18n="levels.what">Что входит</dt><dd data-i18n="levels.t3What">Трансфер технологий, локализованная регистрация</dd>
+              <dt data-i18n="levels.model">Модель</dt><dd data-i18n="levels.t3Model">Совместное предприятие</dd>
+            </dl>
+            <p class="tier-price" data-i18n="levels.price">Условия по запросу</p>
+          </article>
+        </div>
+        <p class="entry-note reveal"><span class="entry-dot" aria-hidden="true"></span><span data-i18n="levels.entry">Вход — 90-дневный пилот в одном регионе на одном изделии</span></p>
+      </div>
+    </section>
+
+    <!-- 04 PROOF -->
+    <section class="section section-alt" id="proof" aria-labelledby="proof-title">
+      <div class="container">
+        <p class="section-label" data-i18n="proof.label">04 / Proof</p>
+        <h2 id="proof-title" data-i18n="proof.title">Научная база и первые продукты</h2>
+        <div class="grid proof-grid">
+          <article class="card proof-main reveal">
+            <h3>CORINTEL.TECH</h3>
+            <p data-i18n="proof.corText">ИИ-разметка ЭКГ в 12 отведениях: свёрточная сеть с механизмом внимания и текстовое заключение, которое формирует LLM.</p>
+            <p class="cite"><span data-i18n="proof.corCite">Российский журнал телемедицины и электронного здравоохранения, 2025, 11(2):14–18.</span>
+              DOI: <a href="https://doi.org/10.29188/2712-9217-2025-11-2-14-18" target="_blank" rel="noopener">10.29188/2712-9217-2025-11-2-14-18<span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span></a></p>
+            <p class="status"><span class="status-label" data-i18n="proof.status">Статус</span>: <span data-i18n="proof.corStatus">Обучение модели, далее — клиническая валидация</span></p>
+          </article>
+          <article class="card reveal">
+            <h3>Graph-EVT-agent</h3>
+            <p data-i18n="proof.evtText">Обнаружение экстремальных событий и построение графов зависимостей в биосигналах.</p>
+          </article>
+          <article class="card reveal">
+            <h3 data-i18n="proof.pubTitle">Публикации</h3>
+            <ul class="pub-list">
+              <li><cite>Scientific Reports</cite>, 2022</li>
+              <li><cite>IEEE Access</cite>, 2024</li>
+              <li><cite>Int. J. Neural Systems</cite>, 2026</li>
+            </ul>
+            <a class="link-out" href="https://ai-is-out-there.github.io/" target="_blank" rel="noopener"><span data-i18n="proof.pubLink">Все публикации</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span></a>
+          </article>
+          <article class="card reveal">
+            <h3 data-i18n="proof.smileTitle">Управление вниманием (SmileLadder)</h3>
+            <p data-i18n="proof.smileText">Направляет находки ИИ нужному врачу и эскалирует случай, если реакции нет.</p>
+          </article>
+          <article class="card proof-wide reveal">
+            <h3 data-i18n="proof.fdaTitle">Граф изделий FDA</h3>
+            <ul class="metric-row" id="fda-graph-metrics"></ul>
+            <a class="link-out" href="https://github.com/AI-is-out-there/FDA-AI-products-as-graph" target="_blank" rel="noopener"><span data-i18n="proof.fdaLink">Репозиторий графа</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 MARKET -->
+    <section class="section" id="market" aria-labelledby="market-title">
+      <div class="container">
+        <p class="section-label" data-i18n="market.label">05 / Market</p>
+        <h2 id="market-title" data-i18n="market.title">Где рынок переполнен, а где пусто</h2>
+        <p class="section-intro" data-i18n="market.intro">ИИ-изделия концентрируются в визуальной диагностике. Биосигналы и генетика — почти свободное поле и в США, и в России.</p>
+
+        <div class="grid grid-2 charts">
+          <figure class="chart reveal" aria-labelledby="chart-fda-title">
+            <h3 class="chart-title" id="chart-fda-title" data-i18n="market.fdaTitle">Одобрения FDA 510(k) для ИИ-изделий по годам</h3>
+            <div class="chart-canvas" id="chart-fda"></div>
+            <figcaption class="chart-source" id="chart-fda-source"></figcaption>
+          </figure>
+
+          <figure class="chart reveal" aria-labelledby="chart-ru-title">
+            <h3 class="chart-title" id="chart-ru-title" data-i18n="market.ruTitle">Российские ИИ-медизделия по кластерам</h3>
+            <ul class="legend">
+              <li><span class="swatch swatch-accent" aria-hidden="true"></span><span data-i18n="market.legendFocus">Фокус RIVER: ЭКГ, ЭЭГ, генетика</span></li>
+              <li><span class="swatch swatch-grey" aria-hidden="true"></span><span data-i18n="market.legendOther">Прочие направления</span></li>
+            </ul>
+            <div class="chart-canvas" id="chart-ru"></div>
+            <figcaption class="chart-source" id="chart-ru-source"></figcaption>
+          </figure>
+        </div>
+
+        <figure class="chart graph-card reveal" aria-labelledby="graph-title">
+          <h3 class="chart-title" id="graph-title" data-i18n="market.graphTitle">Интерактивный граф предикатов FDA</h3>
+          <p data-i18n="market.graphText">Какие ИИ-изделия на какие ссылались при регистрации по 510(k): кластеры, линии преемственности и «пустые» области. Файл около 5 МБ, поэтому он загружается по кнопке.</p>
+          <div class="graph-actions">
+            <button type="button" class="btn btn-primary" id="graph-open" aria-controls="graph-frame" aria-expanded="false" data-i18n="market.graphBtn">Открыть интерактивный граф</button>
+            <a class="btn btn-outline" href="https://github.com/AI-is-out-there/FDA-AI-products-as-graph" target="_blank" rel="noopener"><span data-i18n="market.graphRepo">Репозиторий на GitHub</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span></a>
+          </div>
+          <div class="graph-frame" id="graph-frame" hidden>
+            <p class="graph-hint" data-i18n="market.graphHint">Граф шире экрана — прокрутите его по горизонтали.</p>
+            <div class="graph-scroll" id="graph-scroll"></div>
+          </div>
+          <figcaption class="chart-source" data-i18n="market.graphSource">Источник: FDA 510(k), AI-Enabled Medical Devices; обработка — AI-is-out-there/FDA-AI-products-as-graph. Данные на 29.09.2025.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 06 GLOBAL REACH -->
+    <section class="section section-alt" id="export" aria-labelledby="export-title">
+      <div class="container">
+        <p class="section-label" data-i18n="export.label">06 / Global reach</p>
+        <h2 id="export-title" data-i18n="export.title">Экспорт как услуга: ОАЭ, Вьетнам, Индия</h2>
+        <p class="section-intro" data-i18n="export.intro">Стартап получает готовый маршрут в страну: регуляторные требования, локального партнёра и клиническую площадку.</p>
+        <div class="grid grid-4" id="markets"></div>
+        <p class="data-note" id="markets-note"></p>
+
+        <h3 class="flow-title" data-i18n="export.flowTitle">Как устроен экспортный сервис</h3>
+        <ol class="flow reveal">
+          <li class="flow-step"><span class="flow-num" aria-hidden="true">1</span><strong data-i18n="export.s1">Аудит</strong><span data-i18n="export.s1Text">Оценка изделия и готовности к рынку страны</span></li>
+          <li class="flow-step"><span class="flow-num" aria-hidden="true">2</span><strong data-i18n="export.s2">Досье</strong><span data-i18n="export.s2Text">Адаптация документации под регулятора</span></li>
+          <li class="flow-step"><span class="flow-num" aria-hidden="true">3</span><strong data-i18n="export.s3">Партнёр</strong><span data-i18n="export.s3Text">Локальный агент, дистрибьютор, клиника</span></li>
+          <li class="flow-step"><span class="flow-num" aria-hidden="true">4</span><strong data-i18n="export.s4">Пилот</strong><span data-i18n="export.s4Text">Клиническая валидация на месте</span></li>
+          <li class="flow-step"><span class="flow-num" aria-hidden="true">5</span><strong data-i18n="export.s5">Регистрация</strong><span data-i18n="export.s5Text">Подача и сопровождение до разрешения</span></li>
+          <li class="flow-step"><span class="flow-num" aria-hidden="true">6</span><strong data-i18n="export.s6">Продажи</strong><span data-i18n="export.s6Text">Клиники, тендеры, госпрограммы</span></li>
+        </ol>
+        <h4 class="visually-hidden" data-i18n="export.feesTitle">Модель оплаты</h4>
+        <ul class="fees reveal">
+          <li class="fee"><span class="fee-steps" data-i18n="export.f1Steps">Шаги 1–2</span><strong data-i18n="export.f1">Фиксированные платежи</strong></li>
+          <li class="fee"><span class="fee-steps" data-i18n="export.f2Steps">Шаги 3–4</span><strong data-i18n="export.f2">Ретейнер и оплата пилота</strong></li>
+          <li class="fee fee-accent"><span class="fee-steps" data-i18n="export.f3Steps">Шаги 5–6</span><strong data-i18n="export.f3">Комиссия за успех</strong></li>
+        </ul>
+        <p class="data-note" data-i18n="export.feesNote">Суммы — по запросу, под конкретное изделие и страну.</p>
+      </div>
+    </section>
+
+    <!-- 07 PORTFOLIO -->
+    <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <p class="section-label" data-i18n="portfolio.label">07 / Portfolio</p>
+        <h2 id="portfolio-title" data-i18n="portfolio.title">Первые стартапы для акселерации</h2>
+        <div class="grid grid-4" id="portfolio-list"></div>
+        <div class="empty-state" id="portfolio-empty" hidden>
+          <p data-i18n="portfolio.empty">Компании появятся здесь после их согласия на публикацию. Мы не раскрываем участников отбора без разрешения.</p>
+          <a class="btn btn-outline" href="#contact" data-role="startup" data-i18n="portfolio.emptyCta">Привести стартап</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 ROADMAP -->
+    <section class="section section-alt" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="container">
+        <p class="section-label" data-i18n="roadmap.label">08 / Roadmap</p>
+        <h2 id="roadmap-title" data-i18n="roadmap.title">Три фазы и три контрольные точки</h2>
+        <ol class="timeline reveal">
+          <li class="phase">
+            <p class="phase-date" data-i18n="roadmap.p1Date">Дек 2026 – фев 2027</p>
+            <h3 data-i18n="roadmap.p1">Упаковка</h3>
+            <p class="gate"><span class="gate-mark" aria-hidden="true"></span><span><span class="gate-id"><span data-i18n="roadmap.gate">Контрольная точка</span> G1</span><span data-i18n="roadmap.g1">Term sheet и пилотный регион</span></span></p>
+          </li>
+          <li class="phase">
+            <p class="phase-date" data-i18n="roadmap.p2Date">Мар – дек 2027</p>
+            <h3 data-i18n="roadmap.p2">Пилот и регистрация</h3>
+            <p class="gate"><span class="gate-mark" aria-hidden="true"></span><span><span class="gate-id"><span data-i18n="roadmap.gate">Контрольная точка</span> G2</span><span data-i18n="roadmap.g2">Пилот выполнен, досье подано до 31.12.2027</span></span></p>
+          </li>
+          <li class="phase">
+            <p class="phase-date" data-i18n="roadmap.p3Date">2028</p>
+            <h3 data-i18n="roadmap.p3">Масштаб и экспорт</h3>
+            <p class="gate"><span class="gate-mark" aria-hidden="true"></span><span><span class="gate-id"><span data-i18n="roadmap.gate">Контрольная точка</span> G3</span><span data-i18n="roadmap.g3">Первый контракт Tier 2</span></span></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 09 CALCULATOR -->
+    <section class="section" id="calculator" aria-labelledby="calc-title">
+      <div class="container">
+        <p class="section-label" data-i18n="calc.label">09 / Pilot calculator</p>
+        <h2 id="calc-title" data-i18n="calc.title">Посчитайте эффект пилота</h2>
+        <p class="section-intro" data-i18n="calc.intro">Подставьте данные своего региона: сколько времени врачей освободит ИИ-разметка ЭКГ.</p>
+        <div class="calc reveal">
+          <div class="calc-inputs" id="calc-form">
+            <div class="calc-field">
+              <label id="lbl-ecg" for="calc-ecg" data-i18n="calc.ecg">ЭКГ в год в регионе</label>
+              <div class="calc-pair">
+                <input type="range" id="calc-ecg-range" min="10000" max="2000000" step="10000" value="200000" aria-labelledby="lbl-ecg">
+                <input type="number" id="calc-ecg" min="0" step="1000" value="200000" inputmode="numeric">
+              </div>
+            </div>
+            <div class="calc-field">
+              <label id="lbl-min" for="calc-min" data-i18n="calc.minutes">Минут экономии на одну ЭКГ</label>
+              <div class="calc-pair">
+                <input type="range" id="calc-min-range" min="0.5" max="15" step="0.5" value="3" aria-labelledby="lbl-min">
+                <input type="number" id="calc-min" min="0" step="0.5" value="3" inputmode="decimal">
+              </div>
+            </div>
+            <div class="calc-field">
+              <label id="lbl-cost" for="calc-cost" data-i18n="calc.cost">Стоимость часа работы врача, ₽</label>
+              <div class="calc-pair">
+                <input type="range" id="calc-cost-range" min="300" max="6000" step="100" value="1500" aria-labelledby="lbl-cost">
+                <input type="number" id="calc-cost" min="0" step="100" value="1500" inputmode="numeric">
+              </div>
+            </div>
+          </div>
+          <div class="calc-results" aria-live="polite">
+            <div class="calc-result">
+              <span class="calc-result-label" data-i18n="calc.hours">Часов врачей высвобождается в год</span>
+              <output id="calc-hours" for="calc-ecg calc-min">10 000</output>
+            </div>
+            <div class="calc-result calc-result-accent">
+              <span class="calc-result-label" data-i18n="calc.rub">Экономия в год, ₽</span>
+              <output id="calc-rub" for="calc-ecg calc-min calc-cost">15 000 000</output>
+            </div>
+            <p class="calc-formula" data-i18n="calc.formula">Часы = ЭКГ × минуты ÷ 60. Экономия = часы × стоимость часа.</p>
+            <p class="calc-disclaimer" data-i18n="calc.disclaimer">Демонстрационный расчёт, не финансовый прогноз</p>
+            <a class="btn btn-primary" href="#contact"><span data-i18n="calc.cta">Обсудить расчёт</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 CONTACT -->
+    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <p class="section-label" data-i18n="contact.label">10 / Let’s build</p>
+        <h2 id="contact-title" data-i18n="contact.title">Присоединяйтесь к RIVER MedTech AI</h2>
+        <div class="grid grid-3">
+          <article class="card engage reveal">
+            <h3 data-i18n="contact.e1">Регион / клиника</h3>
+            <p data-i18n="contact.e1Text">90-дневный пилот на одном изделии: интеграция в РМИС, обучение врачей, отчёт об эффекте.</p>
+            <button type="button" class="btn btn-outline btn-sm" data-pick-role="region"><span data-i18n="contact.choose">Выбрать</span><span class="visually-hidden">: <span data-i18n="contact.e1">Регион / клиника</span></span></button>
+          </article>
+          <article class="card engage reveal">
+            <h3 data-i18n="contact.e2">Стартап</h3>
+            <p data-i18n="contact.e2Text">Подключение к платформе или сделка по входу в портфель: регистрация, клинические базы, экспорт.</p>
+            <button type="button" class="btn btn-outline btn-sm" data-pick-role="startup"><span data-i18n="contact.choose">Выбрать</span><span class="visually-hidden">: <span data-i18n="contact.e2">Стартап</span></span></button>
+          </article>
+          <article class="card engage reveal">
+            <h3 data-i18n="contact.e3">Инвестор / партнёр</h3>
+            <p data-i18n="contact.e3Text">Участие в портфеле, совместные проекты и выход на рынки СНГ и БРИКС.</p>
+            <button type="button" class="btn btn-outline btn-sm" data-pick-role="investor"><span data-i18n="contact.choose">Выбрать</span><span class="visually-hidden">: <span data-i18n="contact.e3">Инвестор / партнёр</span></span></button>
+          </article>
+        </div>
+
+        <form class="contact-form card" id="contact-form" novalidate aria-labelledby="form-title">
+          <h3 id="form-title" data-i18n="contact.formTitle">Расскажите о задаче</h3>
+          <p class="form-hint" data-i18n="contact.required">* — обязательные поля</p>
+          <p class="form-status form-status-warn" id="form-offline" hidden>
+            <span data-i18n="contact.notConnected">Форма не подключена. Напишите нам напрямую — письмо с вашими данными откроется в почтовой программе.</span>
+            <a class="form-mailto" href="mailto:hello@example.com"><span data-i18n="contact.mailto">Написать письмо</span> <span aria-hidden="true">↗</span></a>
+          </p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name" data-i18n="contact.name">Имя *</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+              <p class="field-error" id="err-name"></p>
+            </div>
+            <div class="field">
+              <label for="f-org" data-i18n="contact.org">Организация</label>
+              <input id="f-org" name="organisation" type="text" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="f-email" data-i18n="contact.email">Email *</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email">
+              <p class="field-error" id="err-email"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone" data-i18n="contact.phone">Телефон</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="f-role" data-i18n="contact.role">Роль *</label>
+              <select id="f-role" name="role" required aria-describedby="err-role">
+                <option value="" data-i18n="contact.rolePick">Выберите роль</option>
+                <option value="region" data-i18n="contact.roleRegion">Регион</option>
+                <option value="startup" data-i18n="contact.roleStartup">Стартап</option>
+                <option value="investor" data-i18n="contact.roleInvestor">Инвестор</option>
+                <option value="partner" data-i18n="contact.rolePartner">Партнёр</option>
+              </select>
+              <p class="field-error" id="err-role"></p>
+            </div>
+            <fieldset class="field chips">
+              <legend data-i18n="contact.countries">Целевые страны</legend>
+              <label class="chip"><input type="checkbox" name="countries[]" value="RU"><span data-i18n="contact.cRU">РФ</span></label>
+              <label class="chip"><input type="checkbox" name="countries[]" value="AE"><span data-i18n="contact.cAE">ОАЭ</span></label>
+              <label class="chip"><input type="checkbox" name="countries[]" value="VN"><span data-i18n="contact.cVN">Вьетнам</span></label>
+              <label class="chip"><input type="checkbox" name="countries[]" value="IN"><span data-i18n="contact.cIN">Индия</span></label>
+              <label class="chip"><input type="checkbox" name="countries[]" value="CIS"><span data-i18n="contact.cCIS">СНГ</span></label>
+            </fieldset>
+            <div class="field field-full">
+              <label for="f-message" data-i18n="contact.message">Сообщение</label>
+              <textarea id="f-message" name="message" rows="4"></textarea>
+            </div>
+            <div class="field field-full field-check">
+              <input id="f-consent" name="consent" type="checkbox" value="yes" required aria-describedby="err-consent">
+              <label for="f-consent" data-i18n-html="contact.consent">Я даю согласие на обработку персональных данных в соответствии с 152-ФЗ и <a href="privacy.html">политикой конфиденциальности</a> *</label>
+              <p class="field-error" id="err-consent"></p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="f-gotcha">Leave empty</label>
+              <input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="contact.submit">Отправить заявку</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="brand-word">RIVER <span class="brand-sub">MedTech AI</span></p>
+        <p data-i18n="footer.slogan">Общий слой для медицинского ИИ — от регистрации до экспорта.</p>
+        <p class="muted" data-i18n="footer.vertical">Вертикаль экосистемы RIVER</p>
+        <!-- The official RIVER logo is inserted here by main.js only when site.json has "riverLogoApproved": true and assets/img/river-logo.svg exists. -->
+        <div class="partner-logo" id="partner-logo" hidden></div>
+      </div>
+      <div>
+        <h2 class="footer-title" data-i18n="footer.contacts">Контакты</h2>
+        <!-- TODO: approved contacts (edit assets/data/site.json) -->
+        <ul class="footer-list">
+          <li><a id="footer-email" href="mailto:hello@example.com">hello@example.com</a></li>
+          <li><a id="footer-phone" href="tel:+70000000000">+7&nbsp;(000)&nbsp;000&#8209;00&#8209;00</a></li>
+          <li id="footer-address">[Адрес уточняется]</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title" data-i18n="footer.resources">Ресурсы</h2>
+        <ul class="footer-list">
+          <!-- TODO: confirm the R&D kit URL -->
+          <li><a href="https://ai-is-out-there.github.io/" target="_blank" rel="noopener"><span data-i18n="footer.rdkit">R&amp;D-кит</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span></a></li>
+          <li><a href="https://github.com/AI-is-out-there/FDA-AI-products-as-graph" target="_blank" rel="noopener"><span data-i18n="footer.fdaRepo">Граф FDA на GitHub</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span></a></li>
+          <li><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p data-i18n="footer.rights">© 2026 RIVER MedTech AI</p>
+    </div>
+  </footer>
+</body>
+</html>
