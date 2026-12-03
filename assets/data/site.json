@@ -4,6 +4,11 @@
   "contacts": {
     "email": "hello@example.com",
     "phone": "+7 (000) 000-00-00",
-    "address": { "ru": "[Адрес уточняется]", "en": "[Address to be confirmed]" }
+    "address": {
+      "ru": "[Адрес уточняется]",
+      "en": "[Address to be confirmed]",
+      "ar": "[العنوان قيد التأكيد]",
+      "ky": "[Дареги такталат]"
+    }
   }
 }

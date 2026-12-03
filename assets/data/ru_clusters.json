@@ -2,35 +2,132 @@
   "_readme": "Russian AI medical device map by cluster. 'focus: true' paints a bar in the accent colour (RIVER focus areas). 'asOf' is free text per language.",
   "source": {
     "ru": "Источник: карта российских ИИ-медизделий, 63 позиции.",
-    "en": "Source: map of Russian AI medical devices, 63 entries."
+    "en": "Source: map of Russian AI medical devices, 63 entries.",
+    "ar": "المصدر: خريطة الأجهزة الطبية الروسية بالذكاء الاصطناعي، 63 بندًا.",
+    "ky": "Булак: орусиялык ЖИ медициналык буюмдарынын картасы, 63 позиция."
   },
-  "asOf": { "ru": "[дата уточняется]", "en": "[date to be confirmed]" },
+  "asOf": {
+    "ru": "[дата уточняется]",
+    "en": "[date to be confirmed]",
+    "ar": "[التاريخ قيد التأكيد]",
+    "ky": "[күнү такталат]"
+  },
   "clusters": [
     {
       "id": "images",
-      "name": { "ru": "Изображения", "en": "Imaging" },
+      "name": {
+        "ru": "Изображения",
+        "en": "Imaging",
+        "ar": "التصوير",
+        "ky": "Сүрөттөр"
+      },
       "items": [
-        { "name": { "ru": "Радиология", "en": "Radiology" }, "count": 36 },
-        { "name": { "ru": "Оптика", "en": "Optics" }, "count": 6 },
-        { "name": { "ru": "Комбинированные КТ / рентген", "en": "Combined CT / X-ray" }, "count": 3 }
+        {
+          "name": {
+            "ru": "Радиология",
+            "en": "Radiology",
+            "ar": "الأشعة",
+            "ky": "Радиология"
+          },
+          "count": 36
+        },
+        {
+          "name": {
+            "ru": "Оптика",
+            "en": "Optics",
+            "ar": "البصريات",
+            "ky": "Оптика"
+          },
+          "count": 6
+        },
+        {
+          "name": {
+            "ru": "Комбинированные КТ / рентген",
+            "en": "Combined CT / X-ray",
+            "ar": "التصوير المقطعي والأشعة السينية معًا",
+            "ky": "Айкалышкан КТ / рентген"
+          },
+          "count": 3
+        }
       ]
     },
     {
       "id": "timeseries",
-      "name": { "ru": "Временные ряды", "en": "Time series" },
+      "name": {
+        "ru": "Временные ряды",
+        "en": "Time series",
+        "ar": "السلاسل الزمنية",
+        "ky": "Убакыт катарлары"
+      },
       "items": [
-        { "name": { "ru": "Тексты медкарт", "en": "Medical-record text" }, "count": 8 },
-        { "name": { "ru": "ЭКГ", "en": "ECG" }, "count": 3, "focus": true },
-        { "name": { "ru": "Планирование операций", "en": "Surgery planning" }, "count": 3 },
-        { "name": { "ru": "Видео", "en": "Video" }, "count": 3 },
-        { "name": { "ru": "ЭЭГ", "en": "EEG" }, "count": 1, "focus": true }
+        {
+          "name": {
+            "ru": "Тексты медкарт",
+            "en": "Medical-record text",
+            "ar": "نصوص السجلات الطبية",
+            "ky": "Медкарталардын тексттери"
+          },
+          "count": 8
+        },
+        {
+          "name": {
+            "ru": "ЭКГ",
+            "en": "ECG",
+            "ar": "تخطيط القلب",
+            "ky": "ЭКГ"
+          },
+          "count": 3,
+          "focus": true
+        },
+        {
+          "name": {
+            "ru": "Планирование операций",
+            "en": "Surgery planning",
+            "ar": "تخطيط العمليات الجراحية",
+            "ky": "Операцияларды пландоо"
+          },
+          "count": 3
+        },
+        {
+          "name": {
+            "ru": "Видео",
+            "en": "Video",
+            "ar": "الفيديو",
+            "ky": "Видео"
+          },
+          "count": 3
+        },
+        {
+          "name": {
+            "ru": "ЭЭГ",
+            "en": "EEG",
+            "ar": "تخطيط الدماغ",
+            "ky": "ЭЭГ"
+          },
+          "count": 1,
+          "focus": true
+        }
       ]
     },
     {
       "id": "genetics",
-      "name": { "ru": "Генетика", "en": "Genetics" },
+      "name": {
+        "ru": "Генетика",
+        "en": "Genetics",
+        "ar": "الجينات",
+        "ky": "Генетика"
+      },
       "items": [
-        { "name": { "ru": "Генетика", "en": "Genetics" }, "count": 0, "focus": true }
+        {
+          "name": {
+            "ru": "Генетика",
+            "en": "Genetics",
+            "ar": "الجينات",
+            "ky": "Генетика"
+          },
+          "count": 0,
+          "focus": true
+        }
       ]
     }
   ]

@@ -4,7 +4,7 @@
 The source of truth for every text on the page is assets/data/i18n.json.
 main.js applies it at runtime. This script is an optional authoring helper:
 
-  python3 tools/i18n_sync.py          # check only: keys exist in ru and en
+  python3 tools/i18n_sync.py          # check only: every key exists in every language
   python3 tools/i18n_sync.py --write  # also copy the ru texts into index.html
                                       # as the no-JS / search-engine fallback
 
@@ -56,7 +56,8 @@ def flatten(tree, prefix=""):
 def main():
     write = "--write" in sys.argv
     data = json.loads(I18N.read_text(encoding="utf-8"))
-    ru, en = data["ru"], data["en"]
+    ru = data["ru"]
+    langs = list(data.keys())
     src = PAGE.read_text(encoding="utf-8")
     problems = []
 
@@ -66,13 +67,14 @@ def main():
             used.add(pair.split(":", 1)[1].strip())
 
     for key in sorted(used):
-        for lang, tree in (("ru", ru), ("en", en)):
-            if lookup(tree, key) is None:
+        for lang in langs:
+            if lookup(data[lang], key) is None:
                 problems.append(f"missing {lang}: {key}")
 
-    ru_keys, en_keys = flatten(ru), flatten(en)
-    for k in sorted(ru_keys ^ en_keys):
-        problems.append(f"only in one language: {k}")
+    ref = flatten(ru)
+    for lang in langs:
+        for k in sorted(ref ^ flatten(data[lang])):
+            problems.append(f"{lang}: key differs from ru: {k}")
 
     if write:
         def fill(m):

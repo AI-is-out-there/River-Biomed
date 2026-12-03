@@ -17,6 +17,7 @@ assets/data/*.json          all content and chart data (see below)
 assets/img/                 mark.svg, og-image.png (social preview)
 tools/i18n_sync.py          optional helper: checks translations, refreshes HTML fallback
 tools/build_fda_graph.py    rebuilds assets/data/fda_graph.json from the FDA dataset CSV
+tools/ar_isolate.py         keeps ranges and Latin codes in order inside Arabic (RTL) text
 .github/workflows/pages.yml GitHub Pages deployment
 ```
 
@@ -35,7 +36,7 @@ All text and data live in `assets/data/`. Edit the JSON, reload the page, and yo
 
 | File | What it holds |
 |---|---|
-| `i18n.json` | Every interface text, in `ru` and `en`. The keys match `data-i18n="…"` attributes in `index.html`. |
+| `i18n.json` | Every interface text, in `ru`, `en`, `ar` and `ky`. The keys match `data-i18n="…"` attributes in `index.html`. |
 | `stats.json` | Hero counters and the FDA-graph metrics. Labels can have plural forms (`one`/`few`/`many` for Russian, `one`/`other` for English), so the wording stays correct when a number changes. `type: "date"` takes an ISO date. |
 | `fda_by_year.json` | Bar chart: AI 510(k) clearances by year, `partialYear`, source and as-of date. |
 | `ru_clusters.json` | Horizontal bars: Russian device map by cluster. `focus: true` paints a bar in the accent colour. |
@@ -50,6 +51,16 @@ Rules:
 - When you change texts in `i18n.json`, run `python3 tools/i18n_sync.py --write`. It checks that every key exists in both languages and copies the Russian texts into `index.html`, which search engines and visitors without JavaScript see. The site still works if you skip this step, because `main.js` applies `i18n.json` on load.
 - To add a new text, add the key to both `ru` and `en` in `i18n.json`, then put `data-i18n="section.key"` on the element (use `data-i18n-html` if the text contains `<em>` or `<a>`, and `data-i18n-attr="aria-label:section.key"` for attributes).
 - **Portfolio privacy:** `portfolio.json` is publicly downloadable even when `published` is `false`. Do not put a real company name into the file until that company has agreed to be named.
+
+### Languages
+
+The site has four languages: Russian (default), English, Arabic and Kyrgyz. The choice is stored in `localStorage`.
+
+- Every text object in the JSON files has `ru`, `en`, `ar` and `ky`. If one is missing, the page falls back: Arabic → English, Kyrgyz → Russian. A new portfolio entry with only `ru`/`en` still displays in every language.
+- Arabic switches the page to `dir="rtl"`. The CSS uses logical properties, so the layout mirrors. Charts keep a left-to-right axis on purpose. Numbers use Latin digits in every language, so figures read the same everywhere.
+- After editing Arabic text, run `python3 tools/ar_isolate.py`. It wraps number ranges, `510(k)`, citations and section labels in invisible Unicode isolates (U+2066…U+2069), which keep their left-to-right order inside Arabic text. It is safe to run repeatedly.
+- `python3 tools/i18n_sync.py` checks that every key exists in all four languages.
+- To add a language: add it to `LANGS`, `LOCALES`, `FALLBACK` and `OG_LOCALES` in `main.js` (and `RTL` if needed), add a button in both `.lang-switch` groups in `index.html`, and add the texts to `i18n.json` and the other JSON files.
 
 ### Contact form (Formspree)
 
@@ -109,4 +120,5 @@ If the site moves to another URL or a custom domain, update the canonical and `o
 - [ ] **Privacy policy:** replace the placeholder in `privacy.html` with a lawyer-reviewed version.
 - [ ] **Startup consents:** fill in real data and set `published: true` for each company after written consent (`portfolio.json`).
 - [ ] **Calculator defaults:** 60,000 studies, 15 min, −30%, 1,500 ₽/h, 60% reused, 900 ₽ per extra study are illustrative. Replace them with figures you can defend.
+- [ ] **Arabic and Kyrgyz review:** a native speaker should proofread `ar` and `ky` in `i18n.json` and the data files before launch, especially the medical and regulatory terms.
 - [ ] **R&D kit link:** the footer link currently points to https://ai-is-out-there.github.io/. Confirm the URL.

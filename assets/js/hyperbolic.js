@@ -504,7 +504,7 @@
       row(t('market.hxPanels'), api.fmt(this.tree.panels.length));
       row(t('market.hxCodes'), api.fmt(this.data.stats.codes));
       row(t('market.hxLinks'), api.fmt(this.data.stats.links));
-      row(t('market.hxYears'), this.tree.yearRange.join('–'));
+      row(t('market.hxYears'), '\u2066' + this.tree.yearRange.join('–') + '\u2069');
       box.appendChild(el('p', 'hx-note', t('market.hxRootNote')));
     } else if (n.type === 'panel') {
       box.appendChild(el('p', 'hx-kicker', t('market.hxPanel')));
@@ -519,7 +519,7 @@
       row(t('market.hxPanel'), api.pick(n.parent.panel));
       row(t('market.hxDevicesCap'), api.fmt(n.leaves));
       var ys = n.children.map(function (d) { return +d.date.slice(0, 4); });
-      row(t('market.hxYears'), Math.min.apply(null, ys) + '–' + Math.max.apply(null, ys));
+      row(t('market.hxYears'), '\u2066' + Math.min.apply(null, ys) + '–' + Math.max.apply(null, ys) + '\u2069');
     } else {
       box.appendChild(el('p', 'hx-kicker', t('market.hxDevice')));
       box.appendChild(el('h4', null, n.name));

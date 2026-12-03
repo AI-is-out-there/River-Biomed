@@ -8,7 +8,13 @@
   var FORM_ENDPOINT = '';
 
   var LANG_KEY = 'river-medtech-lang';
-  var LANGS = ['ru', 'en'];
+  var LANGS = ['ru', 'en', 'ar', 'ky'];
+  var RTL = { ar: true };
+  // Number/date locale per language; Arabic keeps Latin digits so data reads the same in every language.
+  var LOCALES = { ru: 'ru-RU', en: 'en-GB', ar: 'ar-AE-u-nu-latn', ky: 'ky-KG' };
+  // If a text is missing in a language, show it in this one instead.
+  var FALLBACK = { ru: 'en', en: 'ru', ar: 'en', ky: 'ru' };
+  var OG_LOCALES = { ru: 'ru_RU', en: 'en_US', ar: 'ar_AE', ky: 'ky_KG' };
   var DATA_FILES = ['i18n', 'stats', 'fda_by_year', 'ru_clusters', 'markets', 'portfolio', 'site']; // fda_graph.json loads lazily
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -27,13 +33,11 @@
     try { window.localStorage.setItem(key, value); } catch (e) { /* private mode or blocked storage */ }
   }
 
-  function locale() { return state.lang === 'en' ? 'en-GB' : 'ru-RU'; }
+  function locale() { return LOCALES[state.lang] || 'ru-RU'; }
   function fmt(n, opts) { return new Intl.NumberFormat(locale(), opts || { maximumFractionDigits: 0 }).format(n); }
 
-  function t(key) {
-    var dict = state.data.i18n;
-    if (!dict) return null;
-    var node = dict[state.lang];
+  function lookup(lang, key) {
+    var node = state.data.i18n && state.data.i18n[lang];
     var parts = key.split('.');
     for (var i = 0; i < parts.length; i++) {
       if (!node || typeof node !== 'object') return null;
@@ -42,11 +46,18 @@
     return typeof node === 'string' ? node : null;
   }
 
-  /* Pick the current language from {ru, en}; plain strings pass through. */
+  function t(key) {
+    var v = lookup(state.lang, key);
+    return v != null ? v : lookup(FALLBACK[state.lang], key);
+  }
+
+  /* Pick the current language from {ru, en, ar, ky}; plain strings pass through. */
   function pick(obj) {
     if (obj == null) return '';
     if (typeof obj === 'string') return obj;
-    return obj[state.lang] != null ? obj[state.lang] : (obj.ru != null ? obj.ru : '');
+    var order = [state.lang, FALLBACK[state.lang], 'ru', 'en'];
+    for (var i = 0; i < order.length; i++) if (obj[order[i]] != null) return obj[order[i]];
+    return '';
   }
 
   /* Plural-aware label: {one, few, many, other} per language. */
@@ -80,8 +91,8 @@
   function formatDate(iso, opts) {
     var p = String(iso).split('-').map(Number);
     var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
-    var o = opts || (state.lang === 'en'
-      ? { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }
+    var o = opts || (state.lang === 'en' || state.lang === 'ar'
+      ? { day: 'numeric', month: state.lang === 'ar' ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' }
       : { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
     return new Intl.DateTimeFormat(locale(), o).format(d);
   }
@@ -120,13 +131,12 @@
     if (LANGS.indexOf(lang) === -1) lang = 'ru';
     state.lang = lang;
     document.documentElement.lang = lang;
+    document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
     if (persist) storageSet(LANG_KEY, lang);
 
     applyTexts();
     var og = $('meta[property="og:locale"]');
-    var ogAlt = $('meta[property="og:locale:alternate"]');
-    if (og) og.setAttribute('content', lang === 'en' ? 'en_US' : 'ru_RU');
-    if (ogAlt) ogAlt.setAttribute('content', lang === 'en' ? 'ru_RU' : 'en_US');
+    if (og) og.setAttribute('content', OG_LOCALES[lang]);
 
     $all('.lang-switch button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
@@ -613,7 +623,7 @@
     $('#calc-hours').textContent = fmt(Math.round(m.hours));
     $('#calc-fte').textContent = fmt(m.fte, { maximumFractionDigits: 1 });
     $('#calc-extra').textContent = fmt(Math.round(m.extra));
-    $('#calc-growth').textContent = '+' + fmt(m.growth * 100, { maximumFractionDigits: 1 }) + '%';
+    $('#calc-growth').textContent = '\u2066+' + fmt(m.growth * 100, { maximumFractionDigits: 1 }) + '%\u2069'; // isolate keeps “+25.7%” intact in RTL
     $('#calc-savings').textContent = fmt(Math.round(m.savings));
     $('#calc-profit').textContent = fmt(Math.round(m.profit));
     $('#calc-total').textContent = fmt(Math.round(m.total));

@@ -5,21 +5,64 @@
       "id": "fda",
       "value": 1614,
       "label": {
-        "ru": { "one": "ИИ-медизделие в реестре FDA", "few": "ИИ-медизделия в реестре FDA", "many": "ИИ-медизделий в реестре FDA" },
-        "en": { "one": "AI medical device on the FDA list", "other": "AI medical devices on the FDA list" }
+        "ru": {
+          "one": "ИИ-медизделие в реестре FDA",
+          "few": "ИИ-медизделия в реестре FDA",
+          "many": "ИИ-медизделий в реестре FDA"
+        },
+        "en": {
+          "one": "AI medical device on the FDA list",
+          "other": "AI medical devices on the FDA list"
+        },
+        "ar": {
+          "zero": "جهاز طبي بالذكاء الاصطناعي في سجل FDA",
+          "one": "جهاز طبي بالذكاء الاصطناعي في سجل FDA",
+          "two": "جهازان طبيان بالذكاء الاصطناعي في سجل FDA",
+          "few": "أجهزة طبية بالذكاء الاصطناعي في سجل FDA",
+          "many": "جهازًا طبيًا بالذكاء الاصطناعي في سجل FDA",
+          "other": "جهاز طبي بالذكاء الاصطناعي في سجل FDA"
+        },
+        "ky": {
+          "other": "ЖИ медициналык буюму FDA реестринде"
+        }
       },
-      "asOf": { "ru": "сентябрь 2026", "en": "Sep 2026" }
+      "asOf": {
+        "ru": "сентябрь 2026",
+        "en": "Sep 2026",
+        "ar": "سبتمبر 2026",
+        "ky": "сентябрь 2026"
+      }
     },
     {
       "id": "ru",
       "value": 61,
       "label": {
-        "ru": { "one": "ИИ-медизделие в России", "few": "ИИ-медизделия в России", "many": "ИИ-медизделий в России" },
-        "en": { "one": "AI medical device in Russia", "other": "AI medical devices in Russia" }
+        "ru": {
+          "one": "ИИ-медизделие в России",
+          "few": "ИИ-медизделия в России",
+          "many": "ИИ-медизделий в России"
+        },
+        "en": {
+          "one": "AI medical device in Russia",
+          "other": "AI medical devices in Russia"
+        },
+        "ar": {
+          "zero": "جهاز طبي بالذكاء الاصطناعي في روسيا",
+          "one": "جهاز طبي بالذكاء الاصطناعي في روسيا",
+          "two": "جهازان طبيان بالذكاء الاصطناعي في روسيا",
+          "few": "أجهزة طبية بالذكاء الاصطناعي في روسيا",
+          "many": "جهازًا طبيًا بالذكاء الاصطناعي في روسيا",
+          "other": "جهاز طبي بالذكاء الاصطناعي في روسيا"
+        },
+        "ky": {
+          "other": "ЖИ медициналык буюму Орусияда"
+        }
       },
       "footnote": {
         "ru": "Число ИИ-медизделий в России — по данным на [дата уточняется].",
-        "en": "Number of AI medical devices in Russia — as of [date to be confirmed]."
+        "en": "Number of AI medical devices in Russia — as of [date to be confirmed].",
+        "ar": "عدد الأجهزة الطبية بالذكاء الاصطناعي في روسيا — حتى [التاريخ قيد التأكيد].",
+        "ky": "Орусиядагы ЖИ медициналык буюмдарынын саны — [күнү такталат] абалы боюнча."
       },
       "_todo": "TODO: confirm the figure and replace the date placeholder in 'footnote'."
     },
@@ -27,8 +70,26 @@
       "id": "biosignal",
       "value": 4,
       "label": {
-        "ru": { "one": "зарегистрированное изделие для ЭКГ и ЭЭГ", "few": "зарегистрированных изделия для ЭКГ и ЭЭГ", "many": "зарегистрированных изделий для ЭКГ и ЭЭГ" },
-        "en": { "one": "registered device for ECG and EEG", "other": "registered devices for ECG and EEG" }
+        "ru": {
+          "one": "зарегистрированное изделие для ЭКГ и ЭЭГ",
+          "few": "зарегистрированных изделия для ЭКГ и ЭЭГ",
+          "many": "зарегистрированных изделий для ЭКГ и ЭЭГ"
+        },
+        "en": {
+          "one": "registered device for ECG and EEG",
+          "other": "registered devices for ECG and EEG"
+        },
+        "ar": {
+          "zero": "جهاز مسجل لتخطيط القلب والدماغ",
+          "one": "جهاز مسجل لتخطيط القلب والدماغ",
+          "two": "جهازان مسجلان لتخطيط القلب والدماغ",
+          "few": "أجهزة مسجلة لتخطيط القلب والدماغ",
+          "many": "جهازًا مسجلًا لتخطيط القلب والدماغ",
+          "other": "جهاز مسجل لتخطيط القلب والدماغ"
+        },
+        "ky": {
+          "other": "ЭКГ жана ЭЭГ үчүн катталган буюм"
+        }
       }
     },
     {
@@ -37,13 +98,39 @@
       "value": "2027-12-31",
       "label": {
         "ru": "последний день подачи по национальным правилам РФ",
-        "en": "last filing day under Russia’s national rules"
+        "en": "last filing day under Russia’s national rules",
+        "ar": "آخر يوم للتقديم وفق القواعد الوطنية الروسية",
+        "ky": "РФнын улуттук эрежелери боюнча арыз берүүнүн акыркы күнү"
       }
     }
   ],
   "fdaGraph": [
-    { "value": 1302, "label": { "ru": "одобрения 510(k)", "en": "510(k) clearances" } },
-    { "value": 1571, "label": { "ru": "предикатная связь", "en": "predicate links" } },
-    { "value": 383, "label": { "ru": "линии преемственности", "en": "lineages" } }
+    {
+      "value": 1302,
+      "label": {
+        "ru": "одобрения 510(k)",
+        "en": "510(k) clearances",
+        "ar": "موافقات ⁦510(k)⁩",
+        "ky": "510(k) жактыруусу"
+      }
+    },
+    {
+      "value": 1571,
+      "label": {
+        "ru": "предикатная связь",
+        "en": "predicate links",
+        "ar": "روابط مرجعية",
+        "ky": "предикаттык байланыш"
+      }
+    },
+    {
+      "value": 383,
+      "label": {
+        "ru": "линии преемственности",
+        "en": "lineages",
+        "ar": "خطوط تسلسل",
+        "ky": "мураскорлук линиясы"
+      }
+    }
   ]
 }

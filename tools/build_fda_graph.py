@@ -18,24 +18,24 @@ import sys
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "assets" / "data" / "fda_graph.json"
 
-# Canonical panel name -> (ru, en). Panels flagged focus are biosignal areas (ECG, EEG).
+# Canonical panel name -> (ru, en, ar, ky). Panels flagged focus are biosignal areas (ECG, EEG).
 PANELS = {
-    "Radiology": ("Радиология", "Radiology"),
-    "Cardiovascular": ("Кардиология", "Cardiovascular"),
-    "Neurology": ("Неврология", "Neurology"),
-    "Hematology": ("Гематология", "Hematology"),
-    "Gastroenterology-Urology": ("Гастроэнтерология и урология", "Gastroenterology and urology"),
-    "Anesthesiology": ("Анестезиология", "Anesthesiology"),
-    "Ophthalmic": ("Офтальмология", "Ophthalmic"),
-    "Clinical Chemistry": ("Клиническая химия", "Clinical chemistry"),
-    "Orthopedic": ("Ортопедия", "Orthopedic"),
-    "Microbiology": ("Микробиология", "Microbiology"),
-    "Clinical Toxicology": ("Клиническая токсикология", "Clinical toxicology"),
-    "General Hospital": ("Общая госпитальная практика", "General hospital"),
-    "Obstetrics and Gynecology": ("Акушерство и гинекология", "Obstetrics and gynecology"),
-    "Dental": ("Стоматология", "Dental"),
-    "Pathology": ("Патология", "Pathology"),
-    "General and Plastic Surgery": ("Общая и пластическая хирургия", "General and plastic surgery"),
+    "Radiology": ("Радиология", "Radiology", "الأشعة", "Радиология"),
+    "Cardiovascular": ("Кардиология", "Cardiovascular", "القلب والأوعية الدموية", "Кардиология"),
+    "Neurology": ("Неврология", "Neurology", "الأعصاب", "Неврология"),
+    "Hematology": ("Гематология", "Hematology", "أمراض الدم", "Гематология"),
+    "Gastroenterology-Urology": ("Гастроэнтерология и урология", "Gastroenterology and urology", "الجهاز الهضمي والمسالك البولية", "Гастроэнтерология жана урология"),
+    "Anesthesiology": ("Анестезиология", "Anesthesiology", "التخدير", "Анестезиология"),
+    "Ophthalmic": ("Офтальмология", "Ophthalmic", "طب العيون", "Офтальмология"),
+    "Clinical Chemistry": ("Клиническая химия", "Clinical chemistry", "الكيمياء السريرية", "Клиникалык химия"),
+    "Orthopedic": ("Ортопедия", "Orthopedic", "جراحة العظام", "Ортопедия"),
+    "Microbiology": ("Микробиология", "Microbiology", "الأحياء الدقيقة", "Микробиология"),
+    "Clinical Toxicology": ("Клиническая токсикология", "Clinical toxicology", "السموم السريرية", "Клиникалык токсикология"),
+    "General Hospital": ("Общая госпитальная практика", "General hospital", "الممارسة الاستشفائية العامة", "Жалпы ооруканалык практика"),
+    "Obstetrics and Gynecology": ("Акушерство и гинекология", "Obstetrics and gynecology", "أمراض النساء والتوليد", "Акушерство жана гинекология"),
+    "Dental": ("Стоматология", "Dental", "طب الأسنان", "Стоматология"),
+    "Pathology": ("Патология", "Pathology", "علم الأمراض", "Патология"),
+    "General and Plastic Surgery": ("Общая и пластическая хирургия", "General and plastic surgery", "الجراحة العامة والتجميلية", "Жалпы жана пластикалык хирургия"),
 }
 FOCUS = {"Cardiovascular", "Neurology"}
 ALIASES = {"Gastroenterology/Urology": "Gastroenterology-Urology", "Clinical Toxcicology": "Clinical Toxicology"}
@@ -83,11 +83,13 @@ def main():
         "source": {
             "ru": "Источник: FDA, AI-Enabled Medical Devices (510(k), De Novo); датасет AI-is-out-there/FDA-AI-products-as-graph.",
             "en": "Source: FDA, AI-Enabled Medical Devices (510(k), De Novo); dataset AI-is-out-there/FDA-AI-products-as-graph.",
+            "ar": "المصدر: FDA، قائمة AI-Enabled Medical Devices (510(k) وDe Novo)؛ مجموعة البيانات AI-is-out-there/FDA-AI-products-as-graph.",
+            "ky": "Булак: FDA, AI-Enabled Medical Devices (510(k), De Novo); AI-is-out-there/FDA-AI-products-as-graph маалымат топтому.",
         },
         "asOf": dates[-1],
         "stats": {"devices": len(devices), "panels": len(order),
                   "codes": len({d[4] for d in devices}), "links": links},
-        "panels": [{"id": p, "ru": PANELS[p][0], "en": PANELS[p][1], "focus": p in FOCUS} for p in order],
+        "panels": [{"id": p, "ru": PANELS[p][0], "en": PANELS[p][1], "ar": PANELS[p][2], "ky": PANELS[p][3], "focus": p in FOCUS} for p in order],
         "devices": devices,
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

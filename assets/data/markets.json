@@ -2,48 +2,174 @@
   "_readme": "Export country cards, in display order. 'highlight: true' marks the showcase market. 'metric' is optional.",
   "note": {
     "ru": "Оценки объёма рынков — 2025 год, по открытым отраслевым обзорам.",
-    "en": "Market-size estimates are for 2025, from public industry reviews."
+    "en": "Market-size estimates are for 2025, from public industry reviews.",
+    "ar": "تقديرات حجم الأسواق لعام 2025، من مراجعات قطاعية منشورة.",
+    "ky": "Рыноктордун көлөмүнүн баалоолору — 2025-жыл, ачык тармактык сереплер боюнча."
   },
   "items": [
     {
       "id": "ae",
       "highlight": true,
-      "name": { "ru": "ОАЭ", "en": "UAE" },
-      "role": { "ru": "Первый рынок · витрина", "en": "First market · showcase" },
+      "name": {
+        "ru": "ОАЭ",
+        "en": "UAE",
+        "ar": "الإمارات",
+        "ky": "БАЭ"
+      },
+      "role": {
+        "ru": "Первый рынок · витрина",
+        "en": "First market · showcase",
+        "ar": "السوق الأولى · واجهة العرض",
+        "ky": "Биринчи рынок · витрина"
+      },
       "points": [
-        { "ru": "Федеральная регистрация в Emirates Drug Establishment (EDE)", "en": "Federal registration with the Emirates Drug Establishment (EDE)" },
-        { "ru": "Правила для SaMD согласованы с IMDRF, ЕС и FDA", "en": "SaMD rules aligned with IMDRF, the EU and the FDA" },
-        { "ru": "Нужен местный уполномоченный представитель", "en": "A local authorised agent is required" }
+        {
+          "ru": "Федеральная регистрация в Emirates Drug Establishment (EDE)",
+          "en": "Federal registration with the Emirates Drug Establishment (EDE)",
+          "ar": "تسجيل اتحادي لدى مؤسسة الإمارات للدواء (EDE)",
+          "ky": "Emirates Drug Establishment (EDE) мекемесинде федералдык каттоо"
+        },
+        {
+          "ru": "Правила для SaMD согласованы с IMDRF, ЕС и FDA",
+          "en": "SaMD rules aligned with IMDRF, the EU and the FDA",
+          "ar": "قواعد البرمجيات الطبية (SaMD) متوافقة مع IMDRF والاتحاد الأوروبي وFDA",
+          "ky": "SaMD эрежелери IMDRF, ЕБ жана FDA менен шайкеш"
+        },
+        {
+          "ru": "Нужен местный уполномоченный представитель",
+          "en": "A local authorised agent is required",
+          "ar": "يلزم وجود وكيل محلي معتمد",
+          "ky": "Жергиликтүү ыйгарым укуктуу өкүл талап кылынат"
+        }
       ],
-      "metric": { "value": { "ru": "≈ $48 млн", "en": "≈ $48M" }, "label": { "ru": "ИИ в здравоохранении, 2025", "en": "AI in healthcare, 2025" } }
+      "metric": {
+        "value": {
+          "ru": "≈ $48 млн",
+          "en": "≈ $48M",
+          "ar": "≈ 48 مليون دولار",
+          "ky": "≈ $48 млн"
+        },
+        "label": {
+          "ru": "ИИ в здравоохранении, 2025",
+          "en": "AI in healthcare, 2025",
+          "ar": "الذكاء الاصطناعي في الرعاية الصحية، 2025",
+          "ky": "Саламаттыкты сактоодогу ЖИ, 2025"
+        }
+      }
     },
     {
       "id": "vn",
-      "name": { "ru": "Вьетнам", "en": "Vietnam" },
-      "role": { "ru": "Объём", "en": "Volume" },
+      "name": {
+        "ru": "Вьетнам",
+        "en": "Vietnam",
+        "ar": "فيتنام",
+        "ky": "Вьетнам"
+      },
+      "role": {
+        "ru": "Объём",
+        "en": "Volume",
+        "ar": "الحجم",
+        "ky": "Көлөм"
+      },
       "points": [
-        { "ru": "Декрет 98: уведомление для классов A/B, регистрация для C/D", "en": "Decree 98: notification for classes A/B, registration for C/D" },
-        { "ru": "Закон об ИИ № 134/2025 действует с 1 марта 2026 г.", "en": "AI Law 134/2025 in force since 1 March 2026" }
+        {
+          "ru": "Декрет 98: уведомление для классов A/B, регистрация для C/D",
+          "en": "Decree 98: notification for classes A/B, registration for C/D",
+          "ar": "المرسوم 98: إخطار للفئتين A/B وتسجيل للفئتين C/D",
+          "ky": "98-декрет: A/B класстары үчүн билдирүү, C/D үчүн каттоо"
+        },
+        {
+          "ru": "Закон об ИИ № 134/2025 действует с 1 марта 2026 г.",
+          "en": "AI Law 134/2025 in force since 1 March 2026",
+          "ar": "قانون الذكاء الاصطناعي رقم 134/2025 نافذ منذ 1 مارس 2026",
+          "ky": "№134/2025 ЖИ мыйзамы 2026-жылдын 1-мартынан бери күчүндө"
+        }
       ],
-      "metric": { "value": { "ru": "$2,84 млрд", "en": "$2.84B" }, "label": { "ru": "Цифровое здравоохранение, 2025", "en": "Digital health, 2025" } }
+      "metric": {
+        "value": {
+          "ru": "$2,84 млрд",
+          "en": "$2.84B",
+          "ar": "2.84 مليار دولار",
+          "ky": "$2,84 млрд"
+        },
+        "label": {
+          "ru": "Цифровое здравоохранение, 2025",
+          "en": "Digital health, 2025",
+          "ar": "الصحة الرقمية، 2025",
+          "ky": "Санариптик саламаттык, 2025"
+        }
+      }
     },
     {
       "id": "in",
-      "name": { "ru": "Индия", "en": "India" },
-      "role": { "ru": "Через партнёра", "en": "Through a partner" },
+      "name": {
+        "ru": "Индия",
+        "en": "India",
+        "ar": "الهند",
+        "ky": "Индия"
+      },
+      "role": {
+        "ru": "Через партнёра",
+        "en": "Through a partner",
+        "ar": "عبر شريك",
+        "ky": "Өнөктөш аркылуу"
+      },
       "points": [
-        { "ru": "Лицензия CDSCO", "en": "CDSCO licence" },
-        { "ru": "Клиническая валидация для ИИ-диагностики", "en": "Clinical validation for AI diagnostics" }
+        {
+          "ru": "Лицензия CDSCO",
+          "en": "CDSCO licence",
+          "ar": "ترخيص CDSCO",
+          "ky": "CDSCO лицензиясы"
+        },
+        {
+          "ru": "Клиническая валидация для ИИ-диагностики",
+          "en": "Clinical validation for AI diagnostics",
+          "ar": "التحقق السريري لأدوات التشخيص بالذكاء الاصطناعي",
+          "ky": "ЖИ диагностикасы үчүн клиникалык валидация"
+        }
       ],
-      "metric": { "value": { "ru": "$0,8–1,3 млрд", "en": "$0.8–1.3B" }, "label": { "ru": "ИИ в здравоохранении, 2025", "en": "AI in healthcare, 2025" } }
+      "metric": {
+        "value": {
+          "ru": "$0,8–1,3 млрд",
+          "en": "$0.8–1.3B",
+          "ar": "⁦0.8–1.3⁩ مليار دولار",
+          "ky": "$0,8–1,3 млрд"
+        },
+        "label": {
+          "ru": "ИИ в здравоохранении, 2025",
+          "en": "AI in healthcare, 2025",
+          "ar": "الذكاء الاصطناعي في الرعاية الصحية، 2025",
+          "ky": "Саламаттыкты сактоодогу ЖИ, 2025"
+        }
+      }
     },
     {
       "id": "br",
-      "name": { "ru": "Бразилия", "en": "Brazil" },
-      "role": { "ru": "Следующий этап", "en": "Later" },
+      "name": {
+        "ru": "Бразилия",
+        "en": "Brazil",
+        "ar": "البرازيل",
+        "ky": "Бразилия"
+      },
+      "role": {
+        "ru": "Следующий этап",
+        "en": "Later",
+        "ar": "لاحقًا",
+        "ky": "Кийинки этап"
+      },
       "points": [
-        { "ru": "ANVISA: RDC 657/2022 и RDC 751/2022", "en": "ANVISA: RDC 657/2022 and RDC 751/2022" },
-        { "ru": "Сертификация GMP", "en": "GMP certification" }
+        {
+          "ru": "ANVISA: RDC 657/2022 и RDC 751/2022",
+          "en": "ANVISA: RDC 657/2022 and RDC 751/2022",
+          "ar": "⁦ANVISA: RDC 657/2022⁩ و⁦RDC 751/2022⁩",
+          "ky": "ANVISA: RDC 657/2022 жана RDC 751/2022"
+        },
+        {
+          "ru": "Сертификация GMP",
+          "en": "GMP certification",
+          "ar": "شهادة GMP",
+          "ky": "GMP сертификаты"
+        }
       ]
     }
   ]
