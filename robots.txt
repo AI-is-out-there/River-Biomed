@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /assets/embed/
 
 Sitemap: https://ai-is-out-there.github.io/River-Biomed/sitemap.xml

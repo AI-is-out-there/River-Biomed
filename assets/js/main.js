@@ -9,11 +9,11 @@
 
   var LANG_KEY = 'river-medtech-lang';
   var LANGS = ['ru', 'en'];
-  var DATA_FILES = ['i18n', 'stats', 'fda_by_year', 'ru_clusters', 'markets', 'portfolio', 'site'];
+  var DATA_FILES = ['i18n', 'stats', 'fda_by_year', 'ru_clusters', 'markets', 'portfolio', 'site']; // fda_graph.json loads lazily
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var state = { lang: 'ru', data: {}, countersAnimated: false, formStatus: null, menuOpen: false };
+  var state = { lang: 'ru', data: {}, countersAnimated: false, formStatus: null, menuOpen: false, hyper: null, hyperLoading: false };
   var revealObserver = null;
 
   /* ---------- helpers ---------- */
@@ -147,9 +147,8 @@
     renderFormOffline();
     renderFormStatus();
     refreshErrors();
-    var frame = $('#graph-scroll iframe');
-    if (frame) frame.title = t('market.graphFrame') || frame.title;
-    updateGraphButton();
+    if (state.hyper) state.hyper.refreshLang();
+    renderHyperSource();
   }
 
   /* ---------- Counters ---------- */
@@ -272,8 +271,8 @@
     var root = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, 'aria-hidden': 'true', focusable: 'false' });
     var defs = svg('defs');
     var pattern = svg('pattern', { id: 'hatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
-    pattern.appendChild(svg('rect', { width: 6, height: 6, fill: '#FFFFFF' }));
-    pattern.appendChild(svg('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: '#1F3352', 'stroke-width': 3 }));
+    pattern.appendChild(svg('rect', { class: 'hatch-bg', width: 6, height: 6 }));
+    pattern.appendChild(svg('line', { class: 'hatch-line', x1: 0, y1: 0, x2: 0, y2: 6, 'stroke-width': 3 }));
     defs.appendChild(pattern);
     root.appendChild(defs);
 
@@ -506,66 +505,135 @@
     document.documentElement.classList.add('js-reveal');
   }
 
-  /* ---------- Graph (lazy iframe) ---------- */
-  function updateGraphButton() {
-    var btn = $('#graph-open');
-    if (!btn) return;
-    var open = btn.getAttribute('aria-expanded') === 'true';
-    var label = t(open ? 'market.graphHide' : 'market.graphBtn');
-    if (label) btn.textContent = label;
+  /* ---------- Hyperbolic FDA map (loaded when the market section comes near) ---------- */
+  function renderHyperSource() {
+    var src = state.data.fda_graph, node = $('#hyper-source');
+    if (!src || !node) return;
+    node.textContent = pick(src.source) + ' ' + (t('market.asOf') || '') + ' ' + formatDate(src.asOf) + '. ';
   }
 
-  function setupGraph() {
-    var btn = $('#graph-open');
-    var frameBox = $('#graph-frame');
-    var scroll = $('#graph-scroll');
-    if (!btn || !frameBox || !scroll) return;
-    btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') !== 'true';
-      if (open && !scroll.querySelector('iframe')) {
-        scroll.appendChild(el('iframe', {
-          src: 'assets/embed/fda_network_graph_main.html',
-          title: t('market.graphFrame') || 'FDA predicate graph',
-          loading: 'lazy',
-          width: '1820',
-          height: '1130'
-        }));
-      }
-      frameBox.hidden = !open;
-      btn.setAttribute('aria-expanded', String(open));
-      updateGraphButton();
+  function loadScript(src) {
+    return new Promise(function (resolve) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function () { console.warn('[RIVER] could not load', src); resolve(); };
+      document.head.appendChild(s);
     });
   }
 
-  /* ---------- Calculator ---------- */
-  var calcFields = ['ecg', 'min', 'cost'];
+  function startHyper() {
+    var canvas = $('#hyper-canvas');
+    var status = $('#hyper-status');
+    if (!canvas || state.hyperLoading) return;
+    state.hyperLoading = true;
+    Promise.all([loadScript('assets/js/hyperbolic.js'), loadJSON('fda_graph')]).then(function () {
+      if (!state.data.fda_graph || !window.RiverHyper) { if (status) status.textContent = t('market.hxError') || 'Error'; return; }
+      state.hyper = window.RiverHyper.create({
+        canvas: canvas,
+        info: $('#hyper-info'),
+        panelSelect: $('#hyper-panel'),
+        data: state.data.fda_graph,
+        api: {
+          t: function (k) { return t(k) || ''; },
+          pick: pick,
+          fmt: fmt,
+          fmtDate: function (iso) { return formatDate(iso); }
+        }
+      });
+      if (status) status.hidden = true;
+      renderHyperSource();
+    });
+  }
+
+  function setupHyper() {
+    var section = $('#market');
+    if (!section || !$('#hyper-canvas')) return;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); startHyper(); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(section);
+    } else startHyper();
+
+    $('#hx-zoom-in').addEventListener('click', function () { if (state.hyper) state.hyper.setZoom(state.hyper.zoom * 1.25); });
+    $('#hx-zoom-out').addEventListener('click', function () { if (state.hyper) state.hyper.setZoom(state.hyper.zoom / 1.25); });
+    $('#hx-reset').addEventListener('click', function () { if (state.hyper) state.hyper.reset(); });
+    $('#hyper-panel').addEventListener('change', function (e) {
+      if (!state.hyper) return;
+      var id = e.target.value;
+      state.hyper.select(state.hyper.tree.byId[id || 'root']);
+    });
+    $('#hyper-search').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = $('#hyper-q-msg');
+      if (!state.hyper) return;
+      var found = state.hyper.find($('#hyper-q').value);
+      msg.textContent = found ? '' : (t('market.hxNotFound') || '');
+      if (found) state.hyper.select(found);
+    });
+  }
+
+  /* ---------- Calculator: doctor time → diagnostics → economics ---------- */
+  var CALC_FIELDS = ['studies', 'minutes', 'reduction', 'cost', 'share', 'margin'];
+  var HOURS_PER_FTE = 1970;
 
   function readNumber(input) {
     var v = parseFloat(String(input.value).replace(',', '.'));
     return isFinite(v) && v > 0 ? v : 0;
   }
 
+  function calcValue(name) {
+    var input = $('#calc-' + name);
+    var v = input ? readNumber(input) : 0;
+    var max = input && input.max ? Number(input.max) : Infinity;
+    return Math.min(v, max);
+  }
+
+  /* Pure model, exported on window.RiverCalc for checking. */
+  function calcModel(v) {
+    var r = v.reduction / 100, s = v.share / 100;
+    var hours = v.studies * v.minutes * r / 60;              // doctor-hours freed
+    var minutesWithAI = v.minutes * (1 - r);                  // time per study after AI
+    var extra = minutesWithAI > 0 ? hours * s * 60 / minutesWithAI : 0; // additional studies
+    var savings = hours * (1 - s) * v.cost;                   // freed time not reused → payroll savings
+    var profit = extra * v.margin;                            // reused time → additional diagnostics
+    return {
+      hours: hours, fte: hours / HOURS_PER_FTE, extra: extra,
+      growth: v.studies > 0 ? extra / v.studies : 0,
+      savings: savings, profit: profit, total: savings + profit
+    };
+  }
+
   function updateCalc() {
-    var ecg = $('#calc-ecg'), min = $('#calc-min'), cost = $('#calc-cost');
-    if (!ecg || !min || !cost) return;
-    var hours = readNumber(ecg) * readNumber(min) / 60;
-    var rub = hours * readNumber(cost);
-    $('#calc-hours').textContent = fmt(Math.round(hours));
-    $('#calc-rub').textContent = fmt(Math.round(rub));
+    if (!$('#calc-form')) return;
+    var v = {};
+    CALC_FIELDS.forEach(function (k) { v[k] = calcValue(k); });
+    var m = calcModel(v);
+    $('#calc-hours').textContent = fmt(Math.round(m.hours));
+    $('#calc-fte').textContent = fmt(m.fte, { maximumFractionDigits: 1 });
+    $('#calc-extra').textContent = fmt(Math.round(m.extra));
+    $('#calc-growth').textContent = '+' + fmt(m.growth * 100, { maximumFractionDigits: 1 }) + '%';
+    $('#calc-savings').textContent = fmt(Math.round(m.savings));
+    $('#calc-profit').textContent = fmt(Math.round(m.profit));
+    $('#calc-total').textContent = fmt(Math.round(m.total));
+    var share = m.total > 0 ? m.savings / m.total * 100 : 50;
+    $('#split-a').style.width = share + '%';
+    $('#split-b').style.width = (100 - share) + '%';
   }
 
   function setupCalc() {
     if (!$('#calc-form')) return;
-    calcFields.forEach(function (name) {
+    CALC_FIELDS.forEach(function (name) {
       var num = $('#calc-' + name);
       var range = $('#calc-' + name + '-range');
       range.addEventListener('input', function () { num.value = range.value; updateCalc(); });
       num.addEventListener('input', function () {
-        var v = readNumber(num);
-        range.value = String(v); // the browser clamps to the slider's min/max
+        range.value = String(readNumber(num)); // the browser clamps to the slider's min/max
         updateCalc();
       });
     });
+    window.RiverCalc = calcModel;
     updateCalc();
   }
 
@@ -741,7 +809,7 @@
     setupMenu();
     setupLangSwitch();
     setupReveal();
-    setupGraph();
+    setupHyper();
     setupCalc();
     setupForm();
     setupRolePick();

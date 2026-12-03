@@ -7,7 +7,7 @@
   <meta name="description" data-i18n-attr="content:meta.description" content="Общий регуляторный, клинический и экспортный слой для стартапов медицинского ИИ: портфель ИИ-медизделий, пилоты в регионах, регистрация в РФ и ЕАЭС, экспорт в ОАЭ, Вьетнам и Индию.">
   <link rel="canonical" href="https://ai-is-out-there.github.io/River-Biomed/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#0B1F3A">
+  <meta name="theme-color" content="#07111B">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RIVER MedTech AI">
@@ -33,8 +33,8 @@
     <div class="container header-inner">
       <a class="brand" href="#top" data-i18n-attr="aria-label:a11y.home" aria-label="RIVER MedTech AI — на главную">
         <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
-          <rect width="32" height="32" rx="8" fill="#0B1F3A"/>
-          <path d="M4 18c3 0 4-5 7-5s4 5 6 5h2l2-8 2.5 14 2-6H28" fill="none" stroke="#5FD0CE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="#0C1A26" stroke="#D5AD5B"/>
+          <path d="M4 18c3 0 4-5 7-5s4 5 6 5h2l2-8 2.5 14 2-6H28" fill="none" stroke="#D5AD5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span class="brand-word">RIVER <span class="brand-sub">MedTech AI</span></span>
       </a>
@@ -65,7 +65,7 @@
   <main id="main" tabindex="-1">
 
     <!-- HERO -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <section class="hero theme-dark" id="top" aria-labelledby="hero-title">
       <div class="container">
         <p class="eyebrow" data-i18n="hero.eyebrow">Медицинская вертикаль экосистемы RIVER</p>
         <h1 id="hero-title" data-i18n-html="hero.title">Экосистема для вывода российских <em>ИИ-медизделий</em> на рынок</h1>
@@ -91,7 +91,7 @@
     </section>
 
     <!-- 01 CHALLENGE -->
-    <section class="section" id="challenge" aria-labelledby="challenge-title">
+    <section class="section theme-dark-2" id="challenge" aria-labelledby="challenge-title">
       <div class="container">
         <p class="section-label" data-i18n="challenge.label">01 / Challenge</p>
         <h2 id="challenge-title" data-i18n="challenge.title">Почему российский медицинский ИИ не масштабируется?</h2>
@@ -121,7 +121,7 @@
     </section>
 
     <!-- 02 SOLUTION -->
-    <section class="section section-alt" id="solution" aria-labelledby="solution-title">
+    <section class="section theme-dark" id="solution" aria-labelledby="solution-title">
       <div class="container">
         <p class="section-label" data-i18n="solution.label">02 / Solution</p>
         <h2 id="solution-title" data-i18n="solution.title">Четыре слоя одной экосистемы</h2>
@@ -153,7 +153,7 @@
     </section>
 
     <!-- 03 BUSINESS MODEL -->
-    <section class="section" id="levels" aria-labelledby="levels-title">
+    <section class="section theme-light" id="levels" aria-labelledby="levels-title">
       <div class="container">
         <p class="section-label" data-i18n="levels.label">03 / Business model</p>
         <h2 id="levels-title" data-i18n="levels.title">От лицензии до национального партнёрства</h2>
@@ -168,7 +168,7 @@
             </dl>
             <p class="tier-price" data-i18n="levels.price">Условия по запросу</p>
           </article>
-          <article class="card tier reveal">
+          <article class="card tier tier-featured reveal">
             <p class="tier-num">Tier 2</p>
             <h3 data-i18n="levels.t2Name">Интегрированный сервис</h3>
             <dl class="tier-list">
@@ -194,7 +194,7 @@
     </section>
 
     <!-- 04 PROOF -->
-    <section class="section section-alt" id="proof" aria-labelledby="proof-title">
+    <section class="section theme-dark-2" id="proof" aria-labelledby="proof-title">
       <div class="container">
         <p class="section-label" data-i18n="proof.label">04 / Proof</p>
         <h2 id="proof-title" data-i18n="proof.title">Научная база и первые продукты</h2>
@@ -233,7 +233,7 @@
     </section>
 
     <!-- 05 MARKET -->
-    <section class="section" id="market" aria-labelledby="market-title">
+    <section class="section theme-dark" id="market" aria-labelledby="market-title">
       <div class="container">
         <p class="section-label" data-i18n="market.label">05 / Market</p>
         <h2 id="market-title" data-i18n="market.title">Где рынок переполнен, а где пусто</h2>
@@ -257,24 +257,51 @@
           </figure>
         </div>
 
-        <figure class="chart graph-card reveal" aria-labelledby="graph-title">
-          <h3 class="chart-title" id="graph-title" data-i18n="market.graphTitle">Интерактивный граф предикатов FDA</h3>
-          <p data-i18n="market.graphText">Какие ИИ-изделия на какие ссылались при регистрации по 510(k): кластеры, линии преемственности и «пустые» области. Файл около 5 МБ, поэтому он загружается по кнопке.</p>
-          <div class="graph-actions">
-            <button type="button" class="btn btn-primary" id="graph-open" aria-controls="graph-frame" aria-expanded="false" data-i18n="market.graphBtn">Открыть интерактивный граф</button>
-            <a class="btn btn-outline" href="https://github.com/AI-is-out-there/FDA-AI-products-as-graph" target="_blank" rel="noopener"><span data-i18n="market.graphRepo">Репозиторий на GitHub</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span></a>
+        <figure class="chart hyper-card reveal" aria-labelledby="hyper-title">
+          <h3 class="chart-title" id="hyper-title" data-i18n="market.hxTitle">Гиперболическая карта ИИ-медизделий FDA</h3>
+          <p class="hyper-lead" data-i18n="market.hxText">Все 1 302 изделия на диске Пуанкаре: FDA → клиническая область → код продукта → изделие. Чем дальше от центра, тем «глубже» уровень; у края помещается вся периферия, а в фокусе — подробности. Перетащите диск или щёлкните узел, чтобы перенести его в центр; у изделия подсвечивается линия предикатов.</p>
+          <div class="hyper">
+            <div class="hyper-stage">
+              <canvas id="hyper-canvas" tabindex="0" role="application" aria-describedby="hyper-help" data-i18n-attr="aria-label:market.hxCanvas" aria-label="Гиперболическая карта ИИ-медизделий FDA" width="640" height="640"></canvas>
+              <p class="hyper-status" id="hyper-status" data-i18n="market.hxLoading">Загружаем карту…</p>
+              <div class="hyper-tools">
+                <button type="button" class="hx-btn" id="hx-zoom-in" data-i18n-attr="aria-label:market.hxZoomIn" aria-label="Увеличить"><span aria-hidden="true">+</span></button>
+                <button type="button" class="hx-btn" id="hx-zoom-out" data-i18n-attr="aria-label:market.hxZoomOut" aria-label="Уменьшить"><span aria-hidden="true">−</span></button>
+                <button type="button" class="hx-btn hx-btn-wide" id="hx-reset" data-i18n="market.hxReset">Сброс</button>
+              </div>
+            </div>
+            <div class="hyper-side">
+              <div class="field">
+                <label for="hyper-panel" data-i18n="market.hxGoPanel">Перейти к области</label>
+                <select id="hyper-panel"></select>
+              </div>
+              <form class="field hyper-search" id="hyper-search" role="search">
+                <label for="hyper-q" data-i18n="market.hxSearch">Найти изделие</label>
+                <div class="hyper-search-row">
+                  <input id="hyper-q" type="search" autocomplete="off" data-i18n-attr="placeholder:market.hxSearchPh" placeholder="K-номер, название или компания">
+                  <button type="submit" class="btn btn-outline btn-sm" data-i18n="market.hxFind">Найти</button>
+                </div>
+                <p class="field-error" id="hyper-q-msg" role="status"></p>
+              </form>
+              <div class="hyper-info" id="hyper-info" aria-live="polite"></div>
+              <ul class="legend hyper-legend">
+                <li><span class="swatch swatch-accent" aria-hidden="true"></span><span data-i18n="market.hxLegendFocus">Фокус RIVER: кардиология (ЭКГ), неврология (ЭЭГ)</span></li>
+                <li><span class="swatch swatch-node" aria-hidden="true"></span><span data-i18n="market.hxLegendOther">Прочие области</span></li>
+                <li><span class="swatch swatch-line" aria-hidden="true"></span><span data-i18n="market.hxLegendLineage">Линия предикатов выбранного изделия</span></li>
+              </ul>
+            </div>
           </div>
-          <div class="graph-frame" id="graph-frame" hidden>
-            <p class="graph-hint" data-i18n="market.graphHint">Граф шире экрана — прокрутите его по горизонтали.</p>
-            <div class="graph-scroll" id="graph-scroll"></div>
-          </div>
-          <figcaption class="chart-source" data-i18n="market.graphSource">Источник: FDA 510(k), AI-Enabled Medical Devices; обработка — AI-is-out-there/FDA-AI-products-as-graph. Данные на 29.09.2025.</figcaption>
+          <p class="hyper-help" id="hyper-help" data-i18n="market.hxHelp">Управление: перетаскивание — сместить фокус; щелчок — выбрать узел; Ctrl + колесо или кнопки +/− — масштаб. С клавиатуры: Tab на карту, ←/→ — соседние узлы, ↓ — вглубь, ↑ — на уровень выше, 0 — сброс.</p>
+          <figcaption class="chart-source"><span id="hyper-source"></span>
+            <a href="https://github.com/AI-is-out-there/FDA-AI-products-as-graph" target="_blank" rel="noopener"><span data-i18n="market.graphRepo">Репозиторий на GitHub</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span></a> ·
+            <a href="https://github.com/D2718281828nis/Educational-Live-Demo" target="_blank" rel="noopener"><span data-i18n="market.hxMethod">Метод: Educational-Live-Demo</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span></a>
+          </figcaption>
         </figure>
       </div>
     </section>
 
     <!-- 06 GLOBAL REACH -->
-    <section class="section section-alt" id="export" aria-labelledby="export-title">
+    <section class="section theme-light" id="export" aria-labelledby="export-title">
       <div class="container">
         <p class="section-label" data-i18n="export.label">06 / Global reach</p>
         <h2 id="export-title" data-i18n="export.title">Экспорт как услуга: ОАЭ, Вьетнам, Индия</h2>
@@ -302,7 +329,7 @@
     </section>
 
     <!-- 07 PORTFOLIO -->
-    <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+    <section class="section theme-dark-2" id="portfolio" aria-labelledby="portfolio-title">
       <div class="container">
         <p class="section-label" data-i18n="portfolio.label">07 / Portfolio</p>
         <h2 id="portfolio-title" data-i18n="portfolio.title">Первые стартапы для акселерации</h2>
@@ -315,7 +342,7 @@
     </section>
 
     <!-- 08 ROADMAP -->
-    <section class="section section-alt" id="roadmap" aria-labelledby="roadmap-title">
+    <section class="section theme-dark" id="roadmap" aria-labelledby="roadmap-title">
       <div class="container">
         <p class="section-label" data-i18n="roadmap.label">08 / Roadmap</p>
         <h2 id="roadmap-title" data-i18n="roadmap.title">Три фазы и три контрольные точки</h2>
@@ -340,25 +367,32 @@
     </section>
 
     <!-- 09 CALCULATOR -->
-    <section class="section" id="calculator" aria-labelledby="calc-title">
+    <section class="section theme-dark-2" id="calculator" aria-labelledby="calc-title">
       <div class="container">
         <p class="section-label" data-i18n="calc.label">09 / Pilot calculator</p>
-        <h2 id="calc-title" data-i18n="calc.title">Посчитайте эффект пилота</h2>
-        <p class="section-intro" data-i18n="calc.intro">Подставьте данные своего региона: сколько времени врачей освободит ИИ-разметка ЭКГ.</p>
+        <h2 id="calc-title" data-i18n="calc.title">Посчитайте эффект ИИ в клинике</h2>
+        <p class="section-intro" data-i18n="calc.intro">ИИ в клинике сокращает время врача на одно исследование. Высвобожденное время можно сэкономить или направить на дополнительную диагностику — оба пути дают экономический эффект.</p>
         <div class="calc reveal">
           <div class="calc-inputs" id="calc-form">
             <div class="calc-field">
-              <label id="lbl-ecg" for="calc-ecg" data-i18n="calc.ecg">ЭКГ в год в регионе</label>
+              <label id="lbl-studies" for="calc-studies" data-i18n="calc.studies">Диагностических исследований в год</label>
               <div class="calc-pair">
-                <input type="range" id="calc-ecg-range" min="10000" max="2000000" step="10000" value="200000" aria-labelledby="lbl-ecg">
-                <input type="number" id="calc-ecg" min="0" step="1000" value="200000" inputmode="numeric">
+                <input type="range" id="calc-studies-range" min="1000" max="500000" step="1000" value="60000" aria-labelledby="lbl-studies">
+                <input type="number" id="calc-studies" min="0" step="1000" value="60000" inputmode="numeric">
               </div>
             </div>
             <div class="calc-field">
-              <label id="lbl-min" for="calc-min" data-i18n="calc.minutes">Минут экономии на одну ЭКГ</label>
+              <label id="lbl-minutes" for="calc-minutes" data-i18n="calc.minutes">Время врача на одно исследование, мин</label>
               <div class="calc-pair">
-                <input type="range" id="calc-min-range" min="0.5" max="15" step="0.5" value="3" aria-labelledby="lbl-min">
-                <input type="number" id="calc-min" min="0" step="0.5" value="3" inputmode="decimal">
+                <input type="range" id="calc-minutes-range" min="1" max="60" step="1" value="15" aria-labelledby="lbl-minutes">
+                <input type="number" id="calc-minutes" min="0" step="1" value="15" inputmode="numeric">
+              </div>
+            </div>
+            <div class="calc-field">
+              <label id="lbl-reduction" for="calc-reduction" data-i18n="calc.reduction">Сокращение времени с ИИ, %</label>
+              <div class="calc-pair">
+                <input type="range" id="calc-reduction-range" min="0" max="90" step="1" value="30" aria-labelledby="lbl-reduction">
+                <input type="number" id="calc-reduction" min="0" max="90" step="1" value="30" inputmode="numeric">
               </div>
             </div>
             <div class="calc-field">
@@ -368,17 +402,49 @@
                 <input type="number" id="calc-cost" min="0" step="100" value="1500" inputmode="numeric">
               </div>
             </div>
+            <div class="calc-field">
+              <label id="lbl-share" for="calc-share" data-i18n="calc.share">Доля высвобожденного времени на дополнительную диагностику, %</label>
+              <div class="calc-pair">
+                <input type="range" id="calc-share-range" min="0" max="100" step="5" value="60" aria-labelledby="lbl-share">
+                <input type="number" id="calc-share" min="0" max="100" step="5" value="60" inputmode="numeric">
+              </div>
+            </div>
+            <div class="calc-field">
+              <label id="lbl-margin" for="calc-margin" data-i18n="calc.margin">Прибыль с одного дополнительного исследования, ₽</label>
+              <div class="calc-pair">
+                <input type="range" id="calc-margin-range" min="0" max="10000" step="100" value="900" aria-labelledby="lbl-margin">
+                <input type="number" id="calc-margin" min="0" step="100" value="900" inputmode="numeric">
+              </div>
+            </div>
           </div>
-          <div class="calc-results" aria-live="polite">
-            <div class="calc-result">
-              <span class="calc-result-label" data-i18n="calc.hours">Часов врачей высвобождается в год</span>
-              <output id="calc-hours" for="calc-ecg calc-min">10 000</output>
+          <div class="calc-results">
+            <ol class="calc-chain" aria-live="polite">
+              <li class="calc-step">
+                <p class="calc-step-title" data-i18n="calc.step1">1 · Время врача</p>
+                <div class="calc-kpi"><output id="calc-hours" for="calc-studies calc-minutes calc-reduction"></output><span data-i18n="calc.hours">часов высвобождается в год</span></div>
+                <div class="calc-kpi calc-kpi-sm"><output id="calc-fte" for="calc-studies calc-minutes calc-reduction"></output><span data-i18n="calc.fte">ставок врача (1 970 ч в год)</span></div>
+              </li>
+              <li class="calc-step">
+                <p class="calc-step-title" data-i18n="calc.step2">2 · Диагностика</p>
+                <div class="calc-kpi"><output id="calc-extra" for="calc-studies calc-minutes calc-reduction calc-share"></output><span data-i18n="calc.extra">дополнительных исследований в год</span></div>
+                <div class="calc-kpi calc-kpi-sm"><output id="calc-growth" for="calc-studies calc-minutes calc-reduction calc-share"></output><span data-i18n="calc.growth">рост пропускной способности</span></div>
+              </li>
+              <li class="calc-step">
+                <p class="calc-step-title" data-i18n="calc.step3">3 · Экономика</p>
+                <div class="calc-kpi calc-kpi-sm"><output id="calc-savings" for="calc-cost calc-share"></output><span data-i18n="calc.savings">экономия на фонде оплаты труда, ₽</span></div>
+                <div class="calc-kpi calc-kpi-sm"><output id="calc-profit" for="calc-margin calc-share"></output><span data-i18n="calc.profit">дополнительная прибыль, ₽</span></div>
+              </li>
+            </ol>
+            <div class="calc-total">
+              <span class="calc-total-label" data-i18n="calc.total">Экономический эффект в год, ₽</span>
+              <output id="calc-total" for="calc-form"></output>
+              <div class="calc-split" aria-hidden="true"><span class="split-a" id="split-a"></span><span class="split-b" id="split-b"></span></div>
+              <ul class="legend calc-legend">
+                <li><span class="swatch swatch-node" aria-hidden="true"></span><span data-i18n="calc.legendSavings">Экономия затрат</span></li>
+                <li><span class="swatch swatch-accent" aria-hidden="true"></span><span data-i18n="calc.legendProfit">Дополнительная прибыль</span></li>
+              </ul>
             </div>
-            <div class="calc-result calc-result-accent">
-              <span class="calc-result-label" data-i18n="calc.rub">Экономия в год, ₽</span>
-              <output id="calc-rub" for="calc-ecg calc-min calc-cost">15 000 000</output>
-            </div>
-            <p class="calc-formula" data-i18n="calc.formula">Часы = ЭКГ × минуты ÷ 60. Экономия = часы × стоимость часа.</p>
+            <p class="calc-formula" data-i18n="calc.formula">Часы = исследования × минуты × сокращение ÷ 60. Доп. исследования = часы × доля × 60 ÷ (минуты × (1 − сокращение)). Экономия = часы × (1 − доля) × стоимость часа. Прибыль = доп. исследования × прибыль с исследования. Без учёта стоимости внедрения ИИ.</p>
             <p class="calc-disclaimer" data-i18n="calc.disclaimer">Демонстрационный расчёт, не финансовый прогноз</p>
             <a class="btn btn-primary" href="#contact"><span data-i18n="calc.cta">Обсудить расчёт</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -387,7 +453,7 @@
     </section>
 
     <!-- 10 CONTACT -->
-    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+    <section class="section theme-dark" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <p class="section-label" data-i18n="contact.label">10 / Let’s build</p>
         <h2 id="contact-title" data-i18n="contact.title">Присоединяйтесь к RIVER MedTech AI</h2>
@@ -409,7 +475,7 @@
           </article>
         </div>
 
-        <form class="contact-form card" id="contact-form" novalidate aria-labelledby="form-title">
+        <form class="contact-form card theme-light" id="contact-form" novalidate aria-labelledby="form-title">
           <h3 id="form-title" data-i18n="contact.formTitle">Расскажите о задаче</h3>
           <p class="form-hint" data-i18n="contact.required">* — обязательные поля</p>
           <p class="form-status form-status-warn" id="form-offline" hidden>

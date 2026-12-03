@@ -1,6 +1,6 @@
 # RIVER MedTech AI — website
 
-A one-page marketing and investor site for RIVER MedTech AI, the healthcare vertical of the RIVER ecosystem. It is a static site with no framework and no build step, so GitHub Pages serves the files exactly as they are in the repository.
+A one-page marketing and investor site (palette after river-ic.ru: deep navy, gold accent, light grey-green sections) for RIVER MedTech AI, the healthcare vertical of the RIVER ecosystem. It is a static site with no framework and no build step, so GitHub Pages serves the files exactly as they are in the repository.
 
 Live URL (once Pages is enabled): https://ai-is-out-there.github.io/River-Biomed/
 
@@ -12,10 +12,11 @@ privacy.html                placeholder privacy policy (152-FZ)
 favicon.svg, robots.txt, sitemap.xml, .nojekyll
 assets/css/style.css
 assets/js/main.js           i18n, counters, SVG charts, calculator, form
+assets/js/hyperbolic.js     hyperbolic (Poincaré disk) map of FDA AI devices, loaded on demand
 assets/data/*.json          all content and chart data (see below)
 assets/img/                 mark.svg, og-image.png (social preview)
-assets/embed/               fda_network_graph_main.html (~5 MB, loaded on click)
 tools/i18n_sync.py          optional helper: checks translations, refreshes HTML fallback
+tools/build_fda_graph.py    rebuilds assets/data/fda_graph.json from the FDA dataset CSV
 .github/workflows/pages.yml GitHub Pages deployment
 ```
 
@@ -41,6 +42,7 @@ All text and data live in `assets/data/`. Edit the JSON, reload the page, and yo
 | `markets.json` | Export country cards, in display order. `highlight: true` marks the showcase market. |
 | `portfolio.json` | Startup cards. **Only entries with `"published": true` are shown.** |
 | `site.json` | Contacts (email, phone, address) and the `riverLogoApproved` switch. |
+| `fda_graph.json` | Data for the hyperbolic map (1,302 devices). Generated — do not edit by hand (see below). |
 
 Rules:
 
@@ -61,9 +63,30 @@ While `FORM_ENDPOINT` is empty, the form shows «Форма не подключ�
 
 The site uses its own text wordmark and SVG mark. To add the official RIVER logo, put the approved file at `assets/img/river-logo.svg` and set `"riverLogoApproved": true` in `site.json`. It then appears in the footer as «Партнёр экосистемы».
 
-### Interactive FDA graph
+### Hyperbolic FDA map
 
-`assets/embed/fda_network_graph_main.html` is a copy of `code/fda_network_graph_main.html` from https://github.com/AI-is-out-there/FDA-AI-products-as-graph. To update it, download the new version over this file. It only loads when a visitor clicks «Открыть интерактивный граф».
+Section 05 shows every FDA AI device on a Poincaré disk, organised as FDA → clinical panel → product code → device. Each subtree gets an angular sector in proportion to its number of devices. Depth sets the radius, `rho = tanh(depth·ℓ/2)`, with older devices placed further out. Dragging applies a Möbius transform (focus + context), and edges are drawn as hyperbolic geodesics. Clicking a device highlights its predicate lineage. The method follows [D2718281828nis/Educational-Live-Demo](https://github.com/D2718281828nis/Educational-Live-Demo) (MIT), re-implemented in `assets/js/hyperbolic.js`. The script and its data load only when the visitor scrolls near the section.
+
+To refresh the data after the FDA dataset changes:
+
+```bash
+curl -LO https://raw.githubusercontent.com/AI-is-out-there/FDA-AI-products-as-graph/main/datasets/dataset-FDA-med-graph.csv
+python3 tools/build_fda_graph.py dataset-FDA-med-graph.csv
+```
+
+The script merges duplicate panel spellings and fails on any panel it has no translation for. Add the new panel to `PANELS` in the script. Cardiovascular and Neurology are marked as RIVER focus areas in `FOCUS`.
+
+### Pilot calculator
+
+The calculator follows the chain doctor time → diagnostics → economics:
+
+- doctor-hours freed = studies × minutes per study × time reduction ÷ 60
+- additional studies = hours freed × share reused × 60 ÷ (minutes × (1 − reduction))
+- payroll savings = hours freed × (1 − share reused) × cost of a doctor-hour
+- additional profit = additional studies × profit per study
+- economic effect = savings + profit (AI implementation costs are not included)
+
+Defaults are set in the `value` attributes of the inputs in `index.html`. The model is `calcModel()` in `main.js`, also available in the browser console as `window.RiverCalc`.
 
 ## Deploy
 
@@ -85,4 +108,5 @@ If the site moves to another URL or a custom domain, update the canonical and `o
 - [ ] **Formspree:** set `FORM_ENDPOINT` in `main.js`.
 - [ ] **Privacy policy:** replace the placeholder in `privacy.html` with a lawyer-reviewed version.
 - [ ] **Startup consents:** fill in real data and set `published: true` for each company after written consent (`portfolio.json`).
+- [ ] **Calculator defaults:** 60,000 studies, 15 min, −30%, 1,500 ₽/h, 60% reused, 900 ₽ per extra study are illustrative. Replace them with figures you can defend.
 - [ ] **R&D kit link:** the footer link currently points to https://ai-is-out-there.github.io/. Confirm the URL.
